@@ -125,6 +125,7 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | MVP | GET | `/api/admin/products` | 상품 목록/신고 상품 조회 | PRODUCT_ADMIN/ROOT_ADMIN |
 | MVP | PATCH | `/api/admin/products/{productId}/hide` | 상품 숨김 처리 | PRODUCT_ADMIN/ROOT_ADMIN |
 | MVP | GET | `/api/admin/payments` | 결제 목록/상태 조회 | SETTLEMENT_ADMIN/ROOT_ADMIN |
+| MVP | POST | `/api/admin/payments/{paymentId}/verify` | 관리자 결제 재검증/PG 상태 동기화 | SETTLEMENT_ADMIN/ROOT_ADMIN |
 | MVP | GET | `/api/admin/refunds` | 환불 목록 조회 | SETTLEMENT_ADMIN/ROOT_ADMIN |
 | MVP | POST | `/api/admin/settlements/{settlementId}/settle` | 판매자 정산 실행 | SETTLEMENT_ADMIN/ROOT_ADMIN |
 | Plus | GET | `/api/admin/reports/users` | 유저 신고 내역 조회 | USER_ADMIN/ROOT_ADMIN |

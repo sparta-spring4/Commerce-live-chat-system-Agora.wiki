@@ -18,6 +18,7 @@
 - 상품 신고
 - 관리자 상품 숨김
 - 관리자 결제/환불/정산 조회
+- 관리자 결제 재검증
 - 관리자 권한 변경
 - 역할별 관리자 화면 분리
 
@@ -43,6 +44,7 @@ SA 문서에는 사용자가 평가하지 않으면 기본 60점을 자동 반�
 - `GET /api/admin/products`
 - `PATCH /api/admin/products/{productId}/hide`
 - `GET /api/admin/payments`
+- `POST /api/admin/payments/{paymentId}/verify`
 - `GET /api/admin/refunds`
 - `POST /api/admin/settlements/{settlementId}/settle`
 - `GET /api/admin/reports/users`
@@ -61,6 +63,7 @@ SA 문서에는 사용자가 평가하지 않으면 기본 60점을 자동 반�
 - `USER_ADMIN`은 사용자 목록, 사용자 상태 변경, 유저 신고 처리만 담당합니다.
 - `PRODUCT_ADMIN`은 상품 목록, 신고 상품 조회, 상품 숨김, 상품 신고 처리만 담당합니다.
 - `SETTLEMENT_ADMIN`은 결제 목록, 환불 목록, 정산 실행만 담당합니다.
+- `SETTLEMENT_ADMIN`은 결제 상태를 직접 `PAID`로 바꾸지 않고 PG 재검증으로 상태를 동기화합니다.
 - 관리자 로그인 후 역할에 따라 다른 관리자 화면을 보여줍니다.
 - 상품 숨김은 삭제와 구분합니다.
 - 결제 후 판매자 일방 취소는 관리자 검토 대상입니다.

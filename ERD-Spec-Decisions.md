@@ -59,3 +59,33 @@ TradeStatus.PAYMENT_PENDING
 ## 6. 삭제는 우선 soft delete입니다.
 
 거래, 결제, 신고, 후기와 연결될 수 있는 데이터는 함부로 지우면 안 됩니다. MVP에서는 숨김 또는 삭제 상태값을 우선 사용합니다.
+
+## 7. 관리자 계정은 일반 사용자와 분리합니다.
+
+관리자 페이지는 일반 사용자 화면과 다르고, 로그인도 분리합니다. 따라서 일반 `USERS` 테이블의 role 값으로만 처리하지 않고 `ADMIN_ACCOUNTS`를 별도 엔티티로 둡니다.
+
+```text
+USERS
+  일반 구매자/판매자 계정
+
+ADMIN_ACCOUNTS
+  관리자 로그인 계정
+  role = ROOT_ADMIN / USER_ADMIN / PRODUCT_ADMIN / SETTLEMENT_ADMIN
+```
+
+이렇게 나누면 일반 사용자가 관리자 권한을 얻는 실수를 줄일 수 있고, 관리자 화면도 역할별로 분기하기 쉽습니다.
+
+## 8. 관리자 결제완료 처리는 직접 변경이 아니라 PG 재검증입니다.
+
+관리자가 `PaymentStatus`를 임의로 `PAID`로 바꾸는 API는 만들지 않습니다.
+
+대신 `SETTLEMENT_ADMIN` 또는 `ROOT_ADMIN`이 PG 결제 정보를 다시 조회해 서버 상태를 동기화하는 API를 둡니다.
+
+```text
+관리자 결제 재검증
+→ PortOne 결제 단건 조회
+→ 금액/주문 ID/상태 검증
+→ 실제 PG 상태에 맞춰 PaymentStatus 동기화
+```
+
+돈이 실제로 들어오지 않았는데 관리자가 수동으로 결제완료 처리하는 위험을 막기 위한 결정입니다.

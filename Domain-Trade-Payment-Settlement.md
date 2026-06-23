@@ -20,6 +20,7 @@
 - 환불 요청
 - 정산 가능 상태 전환
 - 관리자 정산 실행
+- 관리자 결제 재검증/PG 상태 동기화
 
 ## 거래 상태
 
@@ -59,6 +60,7 @@ FAILED    정산 실패
 - `POST /api/payments/prepare`
 - `POST /api/payments/confirm`
 - `POST /api/payments/webhook`
+- `POST /api/admin/payments/{paymentId}/verify`
 - `POST /api/trades/{tradeId}/complete`
 - `POST /api/trades/{tradeId}/expire-reservation`
 - `POST /api/payments/{paymentId}/refund`
@@ -75,6 +77,8 @@ FAILED    정산 실패
 - 양측 거래 완료 후 정산 상태는 `READY`가 됩니다.
 - MVP에서는 관리자 수동 정산을 기본으로 합니다.
 - PG 웹훅은 필수로 수신합니다.
+- 관리자는 결제 상태를 임의로 `PAID`로 바꾸지 않습니다.
+- `SETTLEMENT_ADMIN` 또는 `ROOT_ADMIN`은 PortOne 결제 정보를 재조회해 결제 상태를 동기화할 수 있습니다.
 
 ## 예외 상황
 
@@ -82,6 +86,7 @@ FAILED    정산 실패
 - 24시간 결제 기한 만료
 - 결제 금액 불일치
 - PG 결제 실패
+- PG 상태와 서버 결제 상태 불일치
 - 이미 완료된 거래 재완료 요청
 - 결제 후 판매자 일방 취소
 - 환불 불가능 상태에서 환불 요청
@@ -93,5 +98,6 @@ FAILED    정산 실패
 - 결제 사전 등록 성공
 - 결제 금액 위변조 실패
 - 결제 검증 성공 시 상품 `SOLD`
+- 관리자 결제 재검증 시 PG 상태 기준으로 서버 결제 상태 동기화
 - 24시간 미결제 시 상품 `SELLING` 복구
 - 거래 완료 시 정산 `READY`

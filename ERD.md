@@ -6,6 +6,7 @@
 
 ```text
 USERS
+ADMIN_ACCOUNTS
 REGIONS
 USER_REGIONS
 PRODUCTS
@@ -33,6 +34,8 @@ COUPON_ISSUES
 ## 관계 설명
 
 - 사용자는 여러 관심 지역을 선택할 수 있습니다.
+- 관리자 계정은 일반 사용자 계정과 분리합니다.
+- 관리자 계정은 `ROOT_ADMIN`, `USER_ADMIN`, `PRODUCT_ADMIN`, `SETTLEMENT_ADMIN` 중 하나의 역할을 가집니다.
 - 지역에는 여러 상품이 등록될 수 있습니다.
 - 사용자는 여러 상품을 판매할 수 있습니다.
 - 상품은 하나의 카테고리에 속합니다.
@@ -47,6 +50,10 @@ COUPON_ISSUES
 - 거래 완료 후 후기와 스마일지수 평가가 생성됩니다.
 - 사용자는 다른 사용자를 신고할 수 있습니다.
 - 관리자는 사용자 차단 또는 상품 숨김을 처리할 수 있습니다.
+- `USER_ADMIN`은 사용자 제재와 유저 신고를 처리합니다.
+- `PRODUCT_ADMIN`은 상품 숨김과 상품 신고를 처리합니다.
+- `SETTLEMENT_ADMIN`은 결제, 환불, 정산을 처리합니다.
+- `ROOT_ADMIN`은 모든 관리자 기능과 관리자 권한 변경을 처리합니다.
 - 쿠폰 이벤트는 여러 쿠폰 발급 내역을 가집니다.
 
 ## Mermaid 초안
@@ -54,6 +61,7 @@ COUPON_ISSUES
 ```mermaid
 erDiagram
     USERS ||--o{ USER_REGIONS : selects
+    ADMIN_ACCOUNTS ||--o{ USER_BLOCKS : blocks
     REGIONS ||--o{ USER_REGIONS : has
     USERS ||--o{ PRODUCTS : sells
     REGIONS ||--o{ PRODUCTS : located_in

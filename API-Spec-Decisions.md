@@ -1,0 +1,80 @@
+# API 명세 사전 결정
+
+API를 만들기 전에 팀이 헷갈리지 않도록 미리 정한 규칙입니다.
+
+## 1. 경로 규칙
+
+- REST API는 `/api`로 시작합니다.
+- 리소스 이름은 복수형을 사용합니다.
+- 기존 Notion SA 문서의 경로를 우선하되, 새 API는 같은 스타일로 맞춥니다.
+- WebSocket 목적지는 REST API가 아니므로 `/api`를 붙이지 않습니다.
+
+## 2. 응답 규칙
+
+성공 응답은 공통 응답 포맷을 사용합니다.
+
+```json
+{
+  "code": "SUCCESS",
+  "message": "요청 성공",
+  "data": {}
+}
+```
+
+실패 응답은 ErrorCode 기반으로 처리합니다.
+
+```json
+{
+  "code": "PRODUCT_001",
+  "message": "상품이 존재하지 않습니다.",
+  "data": null
+}
+```
+
+## 3. 인증 규칙
+
+- Public API를 제외하면 JWT 인증이 필요합니다.
+- 관리자 API는 관리자 권한이 필요합니다.
+- 판매자 전용 작업은 상품 소유자 또는 판매자 권한 확인이 필요합니다.
+- 채팅 WebSocket은 STOMP ChannelInterceptor에서 JWT를 검증합니다.
+
+## 4. 페이지네이션
+
+일반 목록 API는 offset 기반 페이지네이션을 사용합니다.
+
+```text
+page=0&size=20&sort=createdAt,desc
+```
+
+채팅 메시지는 메시지 양이 많아질 수 있으므로 cursor 기반 조회를 고려합니다. MVP에서는 offset으로 시작해도 되지만, 최종 목표는 cursor입니다.
+
+## 5. 상태 전이
+
+상태 변경 API는 반드시 다음을 명확히 합니다.
+
+- 변경 전 필요한 상태
+- 변경 후 상태
+- 누가 요청할 수 있는지
+- 실패할 수 있는 조건
+
+예:
+
+```text
+NegoOffer PENDING
+→ Seller accept
+→ NegoOffer ACCEPTED
+→ Product RESERVED
+→ Trade PAYMENT_PENDING
+```
+
+## 6. 미정 항목 처리
+
+미정 항목은 임의로 구현하지 않습니다.
+
+문서에는 아래처럼 표시합니다.
+
+```text
+확인 필요: 스마일지수 미평가 시 60점 자동 반영 유지 여부
+가정: 이미지 업로드는 Plus 범위
+MVP 제외: OAuth 로그인
+```

@@ -1,0 +1,70 @@
+# 후기/스마일지수/신고/관리자 도메인
+
+## 한 줄 설명
+
+후기/관리자 도메인은 "거래가 끝난 뒤 신뢰를 기록하고, 문제가 생기면 운영자가 처리하는 영역"입니다.
+
+## 왜 필요한가요?
+
+중고거래는 서로 믿고 거래해야 합니다. 거래 후 평가와 신고, 관리자 처리가 있어야 서비스 신뢰를 유지할 수 있습니다.
+
+## 주요 책임
+
+- 거래 후기 작성
+- 후기 조회
+- 스마일지수 반영
+- 평가 요청 메시지 발송
+- 사용자 신고
+- 상품 신고
+- 관리자 상품 숨김
+- 관리자 결제/환불/정산 조회
+- 관리자 권한 변경
+
+## 스마일지수
+
+거래 완료 후 사용자가 남긴 평가를 기반으로 신뢰 점수를 관리합니다.
+
+SA 문서에는 사용자가 평가하지 않으면 기본 60점을 자동 반영하는 흐름이 있습니다. 구현 시 이 정책을 유지할지 팀 확인이 필요합니다.
+
+## 주요 API
+
+- `POST /api/reviews`
+- `GET /api/trades/{tradeId}/reviews`
+- `GET /api/members/{memberId}/smile-score`
+- `POST /api/trades/{tradeId}/rating-request-message`
+- `POST /api/reports/users`
+- `POST /api/reports/products`
+- `GET /api/admin/products`
+- `PATCH /api/admin/products/{productId}/hide`
+- `GET /api/admin/payments`
+- `GET /api/admin/refunds`
+- `POST /api/admin/settlements/{settlementId}/settle`
+- `GET /api/admin/reports`
+- `POST /api/admin/reports/{reportId}/resolve`
+- `PATCH /api/admin/accounts/{memberId}/role`
+
+## 구현 규칙
+
+- 거래 참여자만 후기를 작성할 수 있습니다.
+- 거래 완료 후에만 후기를 작성할 수 있습니다.
+- 같은 거래에 같은 사용자가 중복 후기를 작성할 수 없습니다.
+- 관리자 API는 관리자 권한이 필요합니다.
+- 상품 숨김은 삭제와 구분합니다.
+- 결제 후 판매자 일방 취소는 관리자 검토 대상입니다.
+
+## 예외 상황
+
+- 거래 참여자가 아닌 사용자의 후기 작성
+- 완료되지 않은 거래의 후기 작성
+- 중복 후기 작성
+- 일반 사용자의 관리자 API 접근
+- 이미 처리된 신고 재처리
+
+## 테스트 기준
+
+- 거래 완료 후 후기 작성 성공
+- 거래 미완료 상태 후기 작성 실패
+- 중복 후기 실패
+- 스마일지수 반영 확인
+- 관리자 상품 숨김 성공
+- 일반 사용자 관리자 API 접근 실패

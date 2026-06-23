@@ -1,0 +1,94 @@
+# 채팅/네고 도메인
+
+## 한 줄 설명
+
+채팅/네고 도메인은 "구매자와 판매자가 대화하고 가격을 정하는 영역"입니다.
+
+## 왜 중요한가요?
+
+아고라의 핵심 차별점은 채팅방 안에서 가격을 협상하고, 판매자가 한 구매자를 최종 승인해야 결제가 가능하다는 점입니다.
+
+## 주요 책임
+
+- 채팅방 생성
+- 실시간 메시지 전송
+- 메시지 조회
+- 읽음 처리
+- 이미지 메시지
+- 네고 제안
+- 네고 거절
+- 네고 연장
+- 네고 최종 승인
+- 다른 제안 자동 만료
+
+## 네고 상태
+
+```text
+PENDING               판매자 응답 대기
+EXTENSION_REQUESTED   판매자가 연장 요청
+EXTENDED              구매자가 연장 승인
+ACCEPTED              판매자가 최종 승인
+REJECTED              판매자가 거절
+EXPIRED               유효시간 만료
+CANCELLED             취소
+```
+
+## 기본 흐름
+
+```text
+구매자 채팅방 생성
+→ 구매자 네고 제안
+→ 24시간 타이머 시작
+→ 판매자가 수락/거절/연장 요청
+→ 수락 시 해당 구매자에게만 결제하기 버튼 노출
+→ 다른 제안은 자동 만료 또는 거절 처리
+```
+
+## 주요 API
+
+- `POST /api/chat/rooms`
+- `GET /api/chat/rooms`
+- `GET /api/chat/rooms/{roomId}/messages`
+- `PATCH /api/chat/rooms/{roomId}/read`
+- `POST /api/chat/rooms/{roomId}/nego-offers`
+- `POST /api/nego-offers/{offerId}/accept`
+- `POST /api/nego-offers/{offerId}/reject`
+- `POST /api/nego-offers/{offerId}/extension-request`
+- `POST /api/nego-offers/{offerId}/extension-approve`
+- `POST /api/nego-offers/{offerId}/extension-reject`
+- `POST /api/nego-offers/{offerId}/expire`
+
+## WebSocket
+
+```text
+연결: /ws
+발신: /pub/chat/rooms/{roomId}/messages
+구독: /sub/chat/rooms/{roomId}
+```
+
+## 구현 규칙
+
+- 익명 사용자는 메시지를 보낼 수 없습니다.
+- STOMP ChannelInterceptor에서 JWT를 검증합니다.
+- 채팅방 참여자만 메시지를 조회하고 보낼 수 있습니다.
+- 메시지는 최대 3개월 보관합니다.
+- Redis Pub/Sub으로 여러 서버 간 메시지를 전달합니다.
+- 판매자가 최종 승인하면 해당 채팅방의 네고 제안 기능은 비활성화됩니다.
+
+## 예외 상황
+
+- 채팅방 없음
+- 채팅방 참여자가 아님
+- 이미 수락된 제안에 다시 응답
+- 만료된 제안 수락
+- 판매자가 아닌 사용자가 수락/거절
+- 구매자가 아닌 사용자가 연장 승인
+
+## 테스트 기준
+
+- 인증 사용자의 메시지 전송 성공
+- 익명 메시지 전송 실패
+- 비참여자 메시지 조회 실패
+- 네고 제안 24시간 만료 처리
+- 판매자 수락 시 다른 제안 자동 만료
+- 수락된 구매자에게만 결제 가능 상태 생성

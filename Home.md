@@ -28,21 +28,49 @@
 
 ## 문서
 
+### 처음 읽는 순서
+
+- [온보딩 가이드](Onboarding-Guide): 새 팀원이나 인턴이 프로젝트를 처음 이해할 때 읽는 문서
+- [용어 사전](Glossary): 아고라에서 쓰는 상품, 네고, 거래, 결제, 정산 용어 설명
 - [Spec Kit 검증](Spec-Kit-Validation)
 - [Constitution](Constitution)
 - [프로젝트 범위](Agora)
 - [요구사항](Requirements)
 - [MVP](MVP)
 - [기술 스택](TechStack)
+
+### 설계와 정책
+
 - [서비스 정책](Policies)
 - [거래/결제 플로우](Trade-Payment-Flow)
 - [채팅/네고 플로우](Chat-Nego-Flow)
 - [캐싱 전략](Caching-Strategy)
 - [동시성 전략](Concurrency-Strategy)
+- [ERD](ERD)
+- [ERD 설계 결정](ERD-Spec-Decisions)
+
+### 도메인별 인수인계
+
+- [도메인 개요](Domain-Overview)
+- [인증/회원 도메인](Domain-Auth-Member)
+- [상품/지역 도메인](Domain-Product-Region)
+- [검색/캐싱 도메인](Domain-Search-Caching)
+- [채팅/네고 도메인](Domain-Chat-Nego)
+- [거래/결제/정산 도메인](Domain-Trade-Payment-Settlement)
+- [쿠폰/동시성 도메인](Domain-Coupon-Concurrency)
+- [후기/스마일지수/신고/관리자 도메인](Domain-Review-Admin)
+
+### API와 작업
+
 - [API 범위](API-Scope)
 - [API 계약](API-Contracts)
+- [API 명세 사전 결정](API-Spec-Decisions)
 - [Issue 계획](Issue-Plan)
+
+### 개발 규칙
+
 - [코드 컨벤션](CodeConvention)
+- [코드 컨벤션 예시](Code-Convention-Examples)
 - [GitHub 규칙](Github-Rules)
 - [AI 워크플로우](AI-Workflow)
 
@@ -53,3 +81,4 @@
 - Wiki에는 큰 설계와 정책을 남깁니다.
 - GitHub Issue에는 실제 구현할 세부 작업을 남깁니다.
 - PR에는 구현 결과, 검증 내용, 리뷰 기록을 남깁니다.
+- 새로 합류한 팀원은 온보딩 가이드부터 읽고, 자신이 맡은 도메인 문서를 이어서 읽습니다.

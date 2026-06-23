@@ -1,0 +1,68 @@
+# 검색/캐싱 도메인
+
+## 한 줄 설명
+
+검색/캐싱 도메인은 "사용자가 상품을 빠르게 찾게 하는 영역"입니다.
+
+## 왜 필요한가요?
+
+검색은 사용자가 가장 자주 누르는 기능입니다. 매번 DB를 조회하면 느려지고 서버 부담이 커집니다. 그래서 자주 반복되는 검색 결과는 잠깐 저장해 둡니다.
+
+## 주요 책임
+
+- 상품 검색
+- 인기 검색어 집계
+- 검색 결과 캐싱
+- 캐시 무효화
+- 성능 비교
+
+## 인기 검색어 기준
+
+- 실시간 인기 검색어
+- 일간 인기 검색어
+- 주간 인기 검색어
+
+## 캐시 키
+
+```text
+product:search:v2:{keyword}:{regionId}:{categoryId}:{page}:{size}:{sort}
+popular:keyword:realtime
+popular:keyword:daily:{yyyyMMdd}
+popular:keyword:weekly:{yyyyWW}
+```
+
+## TTL
+
+- 검색 결과 캐시: 5분
+- 인기 검색어: 집계 기준별로 별도 관리
+
+## 주요 API
+
+- `GET /api/v1/products/search`
+- `GET /api/v2/products/search`
+- `GET /api/search/keywords/realtime`
+- `GET /api/search/keywords/daily`
+- `GET /api/search/keywords/weekly`
+
+## 구현 규칙
+
+- v1은 캐시 미적용 검색 API입니다.
+- v2는 Local Memory Cache 적용 검색 API입니다.
+- 같은 조건의 검색 요청은 같은 캐시 키를 사용합니다.
+- 상품 등록/수정/삭제 시 검색 캐시를 무효화합니다.
+- 성능 비교는 응답 시간, TPS, DB query count를 사용합니다.
+
+## 예외 상황
+
+- 잘못된 페이지 번호
+- 너무 긴 검색어
+- 존재하지 않는 카테고리
+- 캐시 장애 시 DB 조회 fallback 여부는 구현 시 결정해야 합니다.
+
+## 테스트 기준
+
+- v1 검색 성공
+- v2 검색 성공
+- 같은 검색 조건에서 캐시 hit 확인
+- 상품 수정 후 캐시 무효화 확인
+- 인기 검색어 실시간/일간/주간 집계 확인

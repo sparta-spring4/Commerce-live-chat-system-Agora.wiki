@@ -1,0 +1,79 @@
+# ERD
+
+이 문서는 현재 SA 문서의 ERD를 Wiki 기준으로 풀어쓴 설명입니다. 실제 ERD 이미지를 추가할 수 있으면 이 페이지 상단에 첨부합니다.
+
+## 핵심 엔티티
+
+```text
+USERS
+REGIONS
+USER_REGIONS
+PRODUCTS
+PRODUCT_IMAGES
+CATEGORIES
+LIKES
+CHAT_ROOMS
+CHAT_MESSAGES
+NEGO_OFFERS
+TRADES
+PAYMENTS
+REFUNDS
+SETTLEMENTS
+PAYMENT_WEBHOOKS
+REVIEWS
+SMILE_RATINGS
+SMILE_SCORE_HISTORIES
+USER_REPORTS
+USER_BLOCKS
+COUPON_EVENTS
+COUPONS
+COUPON_ISSUES
+```
+
+## 관계 설명
+
+- 사용자는 여러 관심 지역을 선택할 수 있습니다.
+- 지역에는 여러 상품이 등록될 수 있습니다.
+- 사용자는 여러 상품을 판매할 수 있습니다.
+- 상품은 하나의 카테고리에 속합니다.
+- 상품은 여러 이미지를 가질 수 있습니다.
+- 사용자는 여러 상품을 찜할 수 있습니다.
+- 상품 하나에는 여러 채팅방이 생길 수 있습니다.
+- 채팅방에는 여러 메시지가 저장됩니다.
+- 채팅방에는 여러 네고 제안이 생길 수 있습니다.
+- 판매자가 네고 제안을 최종 승인하면 거래가 생성됩니다.
+- 거래는 결제와 연결됩니다.
+- 결제는 환불, 정산, 웹훅 로그와 연결됩니다.
+- 거래 완료 후 후기와 스마일지수 평가가 생성됩니다.
+- 사용자는 다른 사용자를 신고할 수 있습니다.
+- 관리자는 사용자 차단 또는 상품 숨김을 처리할 수 있습니다.
+- 쿠폰 이벤트는 여러 쿠폰 발급 내역을 가집니다.
+
+## Mermaid 초안
+
+```mermaid
+erDiagram
+    USERS ||--o{ USER_REGIONS : selects
+    REGIONS ||--o{ USER_REGIONS : has
+    USERS ||--o{ PRODUCTS : sells
+    REGIONS ||--o{ PRODUCTS : located_in
+    CATEGORIES ||--o{ PRODUCTS : categorizes
+    PRODUCTS ||--o{ PRODUCT_IMAGES : has
+    USERS ||--o{ LIKES : marks
+    PRODUCTS ||--o{ LIKES : liked_by
+    PRODUCTS ||--o{ CHAT_ROOMS : about
+    CHAT_ROOMS ||--o{ CHAT_MESSAGES : contains
+    CHAT_ROOMS ||--o{ NEGO_OFFERS : contains
+    PRODUCTS ||--o{ NEGO_OFFERS : negotiated_for
+    PRODUCTS ||--o{ TRADES : results_in
+    TRADES ||--|| PAYMENTS : paid_by
+    PAYMENTS ||--o{ REFUNDS : refunded_by
+    PAYMENTS ||--o{ SETTLEMENTS : settled_by
+    PAYMENTS ||--o{ PAYMENT_WEBHOOKS : logs
+    TRADES ||--o{ REVIEWS : generates
+    TRADES ||--o{ SMILE_RATINGS : evaluated_by
+    USERS ||--o{ USER_REPORTS : reports_or_reported
+    USERS ||--o{ USER_BLOCKS : blocked_by_admin
+    COUPON_EVENTS ||--o{ COUPONS : provides
+    COUPONS ||--o{ COUPON_ISSUES : issued_as
+```

@@ -1,0 +1,97 @@
+# 거래/결제/정산 도메인
+
+## 한 줄 설명
+
+거래/결제/정산 도메인은 "판매자가 선택한 구매자가 돈을 결제하고, 거래가 끝난 뒤 판매자에게 정산하는 영역"입니다.
+
+## 왜 중요한가요?
+
+돈이 오가는 기능은 실수하면 안 됩니다. 클라이언트가 보낸 금액을 믿지 않고, 서버가 결제 금액과 거래 상태를 검증해야 합니다.
+
+## 주요 책임
+
+- 거래 생성
+- 결제 사전 등록
+- 결제 검증
+- 결제 완료 처리
+- PG 웹훅 수신
+- 예약 만료 처리
+- 거래 완료 처리
+- 환불 요청
+- 정산 가능 상태 전환
+- 관리자 정산 실행
+
+## 거래 상태
+
+```text
+NEGOTIATING       협상중
+OFFER_ACCEPTED    판매자가 제안 최종 승인
+PAYMENT_PENDING   결제 대기
+PAID              결제 완료
+COMPLETED         양측 거래 완료
+EXPIRED           결제 기한 만료
+CANCELLED         거래 취소
+```
+
+## 결제 상태
+
+```text
+READY
+PAID
+FAILED
+CANCELLED
+REFUNDED
+```
+
+## 정산 상태
+
+```text
+HELD      결제금 정산 보류
+READY     정산 가능
+SETTLED   정산 완료
+FAILED    정산 실패
+```
+
+## 주요 API
+
+- `POST /api/trades`
+- `GET /api/trades/{tradeId}`
+- `POST /api/payments/prepare`
+- `POST /api/payments/confirm`
+- `POST /api/payments/webhook`
+- `POST /api/trades/{tradeId}/complete`
+- `POST /api/trades/{tradeId}/expire-reservation`
+- `POST /api/payments/{paymentId}/refund`
+- `GET /api/payments/{paymentId}/refund`
+- `POST /api/admin/settlements/{settlementId}/settle`
+
+## 구현 규칙
+
+- 판매자가 최종 승인한 제안만 거래로 이어집니다.
+- 승인된 구매자만 결제할 수 있습니다.
+- 결제 사전 등록 금액과 실제 결제 금액이 같아야 합니다.
+- 결제 검증 성공 후 상품은 `SOLD`가 됩니다.
+- 결제 완료 후 정산 상태는 `HELD`입니다.
+- 양측 거래 완료 후 정산 상태는 `READY`가 됩니다.
+- MVP에서는 관리자 수동 정산을 기본으로 합니다.
+- PG 웹훅은 필수로 수신합니다.
+
+## 예외 상황
+
+- 승인되지 않은 구매자의 결제 시도
+- 24시간 결제 기한 만료
+- 결제 금액 불일치
+- PG 결제 실패
+- 이미 완료된 거래 재완료 요청
+- 결제 후 판매자 일방 취소
+- 환불 불가능 상태에서 환불 요청
+
+## 테스트 기준
+
+- 판매자 승인 후 결제 대기 상태 생성
+- 미승인 구매자 결제 실패
+- 결제 사전 등록 성공
+- 결제 금액 위변조 실패
+- 결제 검증 성공 시 상품 `SOLD`
+- 24시간 미결제 시 상품 `SELLING` 복구
+- 거래 완료 시 정산 `READY`

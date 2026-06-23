@@ -1,0 +1,126 @@
+# API 계약
+
+Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구현 후보이고, `Plus`는 시간이 허용될 때 구현합니다.
+
+## 공통 규칙
+
+- 인증 필요 API는 `Authorization: Bearer {accessToken}` 헤더를 사용합니다.
+- 응답은 공통 응답 포맷을 사용합니다.
+- 페이지 조회 API는 `page`, `size`, `sort` 쿼리 파라미터를 사용합니다.
+- 삭제는 기본적으로 soft delete 또는 숨김 처리를 우선합니다.
+
+## 인증/인가
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| MVP | POST | `/api/auth/signup` | 회원가입 | Public |
+| MVP | POST | `/api/auth/login` | 로그인 | Public |
+| MVP | POST | `/api/auth/logout` | 로그아웃 | User |
+| MVP | POST | `/api/auth/reissue` | 토큰 재발급/로그인 유지 | Public 또는 Refresh Token |
+| MVP | GET | `/api/members/me` | 내 정보 조회 | User |
+| Plus | PATCH | `/api/members/me/password` | 비밀번호 변경 | User |
+| Plus | PATCH | `/api/members/me/profile` | 프로필 수정 | User |
+| Plus | PUT | `/api/members/me/regions` | 관심 지역 수정 | User |
+
+## 지역
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| MVP | GET | `/api/regions` | 선택 가능한 지역 목록 검색 | Public 또는 User |
+
+## 상품
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| MVP | POST | `/api/products` | 상품 등록 | User |
+| MVP | GET | `/api/products` | 관심 지역/인접 지역 기준 상품 목록 조회 | Public 또는 User |
+| MVP | GET | `/api/products/{productId}` | 상품 상세 조회 | Public 또는 User |
+| MVP | PATCH | `/api/products/{productId}` | 상품 수정 | Seller |
+| MVP | DELETE | `/api/products/{productId}` | 상품 삭제/숨김 | Seller |
+| MVP | GET | `/api/members/me/products` | 내가 등록한 상품 목록 | User |
+| Plus | POST | `/api/products/{productId}/images` | 상품 이미지 업로드 | Seller |
+| Plus | POST | `/api/products/{productId}/likes` | 찜 등록 | User |
+| Plus | DELETE | `/api/products/{productId}/likes` | 찜 취소 | User |
+| Plus | GET | `/api/members/me/likes` | 찜 목록 조회 | User |
+
+## 검색/캐싱
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| MVP | GET | `/api/v1/products/search` | 상품 검색 - 캐시 미적용 | Public 또는 User |
+| MVP | GET | `/api/v2/products/search` | 상품 검색 - Local Memory Cache 적용 | Public 또는 User |
+| MVP | GET | `/api/search/keywords/realtime` | 실시간 인기 검색어 | Public |
+| MVP | GET | `/api/search/keywords/daily` | 일간 인기 검색어 | Public |
+| MVP | GET | `/api/search/keywords/weekly` | 주간 인기 검색어 | Public |
+| Plus | GET | `/api/admin/search/performance` | 검색 성능 비교 결과 조회 | Admin |
+
+## 채팅
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| MVP | POST | `/api/chat/rooms` | 채팅방 생성 | User |
+| MVP | GET | `/api/chat/rooms` | 내 채팅방 목록 | User |
+| MVP | GET | `/api/chat/rooms/{roomId}/messages` | 채팅 메시지 조회 | Participant |
+| MVP | PATCH | `/api/chat/rooms/{roomId}/read` | 메시지 읽음 처리 | Participant |
+| Plus | POST | `/api/chat/rooms/{roomId}/images` | 이미지 메시지 업로드 | Participant |
+| MVP | WS | `/ws` | WebSocket/STOMP 연결 | User |
+| MVP | WS | `/pub/chat/rooms/{roomId}/messages` | 메시지 전송 | Participant |
+| MVP | WS | `/sub/chat/rooms/{roomId}` | 채팅방 메시지 구독 | Participant |
+
+## 네고
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| MVP | POST | `/api/chat/rooms/{roomId}/nego-offers` | 네고 제안 | Buyer |
+| MVP | POST | `/api/nego-offers/{offerId}/accept` | 판매자 최종 승인 | Seller |
+| MVP | POST | `/api/nego-offers/{offerId}/reject` | 판매자 거절 | Seller |
+| MVP | POST | `/api/nego-offers/{offerId}/extension-request` | 판매자 제안 연장 요청 | Seller |
+| MVP | POST | `/api/nego-offers/{offerId}/extension-approve` | 구매자 연장 승인 | Buyer |
+| MVP | POST | `/api/nego-offers/{offerId}/extension-reject` | 구매자 연장 거절 | Buyer |
+| MVP | POST | `/api/nego-offers/{offerId}/expire` | 네고 만료 처리 | System/Admin |
+
+## 거래/결제
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| MVP | POST | `/api/trades` | 거래 생성 | System |
+| MVP | GET | `/api/trades/{tradeId}` | 거래 상세 조회 | Participant |
+| MVP | POST | `/api/payments/prepare` | 결제 사전 등록 | Buyer |
+| MVP | POST | `/api/payments/confirm` | 결제 검증 및 확정 | Buyer |
+| MVP | POST | `/api/payments/webhook` | PG 웹훅 수신 | PortOne |
+| MVP | POST | `/api/trades/{tradeId}/complete` | 거래 완료 처리 | Participant |
+| MVP | POST | `/api/trades/{tradeId}/expire-reservation` | 구매자 미결제 예약 만료 처리 | System/Admin |
+| MVP | POST | `/api/payments/{paymentId}/refund` | 결제 환불 요청 | Participant/Admin |
+| Plus | GET | `/api/payments/{paymentId}/refund` | 환불 상태 조회 | Participant/Admin |
+
+## 후기/스마일지수
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| MVP | POST | `/api/reviews` | 거래 후기 작성 | Participant |
+| MVP | GET | `/api/trades/{tradeId}/reviews` | 거래 후기 조회 | Participant |
+| MVP | GET | `/api/members/{memberId}/smile-score` | 스마일지수 조회 | Public 또는 User |
+| MVP | POST | `/api/trades/{tradeId}/rating-request-message` | 평가 요청 메시지 자동 발송 | System |
+
+## 선착순 이벤트/쿠폰
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| MVP | GET | `/api/coupon-events` | 진행중 이벤트 목록 | Public 또는 User |
+| MVP | POST | `/api/coupon-events/{eventId}/issue` | 선착순 쿠폰 발급 | User |
+| MVP | GET | `/api/members/me/coupons` | 내 쿠폰 목록 | User |
+
+## 신고/관리자
+
+| 우선순위 | Method | Path | 기능 | 권한 |
+| --- | --- | --- | --- | --- |
+| Plus | POST | `/api/reports/users` | 유저 신고 | User |
+| Plus | POST | `/api/reports/products` | 상품 신고 | User |
+| MVP | GET | `/api/admin/products` | 상품 목록/신고 상품 조회 | Admin |
+| MVP | PATCH | `/api/admin/products/{productId}/hide` | 상품 숨김 처리 | Admin |
+| MVP | GET | `/api/admin/payments` | 결제 목록/상태 조회 | Admin |
+| MVP | GET | `/api/admin/refunds` | 환불 목록 조회 | Admin |
+| MVP | POST | `/api/admin/settlements/{settlementId}/settle` | 판매자 정산 실행 | Admin |
+| Plus | GET | `/api/admin/reports` | 신고 내역 조회 | Admin |
+| Plus | POST | `/api/admin/reports/{reportId}/resolve` | 신고 처리 | Admin |
+| MVP | PATCH | `/api/admin/accounts/{memberId}/role` | 관리자 권한 변경 | Admin |

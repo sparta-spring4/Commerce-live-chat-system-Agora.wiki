@@ -28,6 +28,8 @@
 
 ## 문서
 
+- [Spec Kit 검증](Spec-Kit-Validation)
+- [Constitution](Constitution)
 - [프로젝트 범위](Agora)
 - [요구사항](Requirements)
 - [MVP](MVP)
@@ -38,6 +40,8 @@
 - [캐싱 전략](Caching-Strategy)
 - [동시성 전략](Concurrency-Strategy)
 - [API 범위](API-Scope)
+- [API 계약](API-Contracts)
+- [Issue 계획](Issue-Plan)
 - [코드 컨벤션](CodeConvention)
 - [GitHub 규칙](Github-Rules)
 - [AI 워크플로우](AI-Workflow)

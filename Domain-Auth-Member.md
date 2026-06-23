@@ -44,10 +44,42 @@ WITHDRAWN   탈퇴한 사용자
 - 비밀번호는 평문으로 저장하지 않습니다.
 - Access Token은 API 인증에 사용합니다.
 - Refresh Token은 재발급 또는 로그인 유지에 사용합니다.
+- REST API 인증은 Spring Security Filter Chain에서 처리합니다.
+- REST API 요청은 `JwtAuthenticationFilter` 또는 같은 역할의 `OncePerRequestFilter` 구현체에서 JWT를 검증합니다.
+- JWT가 유효하면 필터에서 인증 객체를 만들고 `SecurityContext`에 저장합니다.
 - 관리자 로그인은 일반 사용자 로그인과 분리합니다.
 - 관리자 권한은 `ROOT_ADMIN`, `USER_ADMIN`, `PRODUCT_ADMIN`, `SETTLEMENT_ADMIN`으로 나눕니다.
 - 요청 body에 들어온 `userId`를 인증 근거로 믿지 않습니다.
 - 로그인한 사용자 ID는 SecurityContext 또는 인증 객체에서 꺼냅니다.
+- WebSocket/STOMP 인증은 HTTP Filter가 아니라 STOMP `ChannelInterceptor`에서 JWT를 검증합니다.
+
+## 인증 흐름
+
+### REST API
+
+```text
+Client
+→ Authorization: Bearer {accessToken}
+→ Spring Security Filter Chain
+→ JwtAuthenticationFilter
+→ JWT 서명/만료/사용자 상태 검증
+→ SecurityContext 저장
+→ Controller 진입
+```
+
+REST API에서는 Controller나 Service가 요청 body의 `userId`를 신뢰하면 안 됩니다. 반드시 `SecurityContext`에 저장된 로그인 사용자 정보를 기준으로 본인 여부와 권한을 확인합니다.
+
+### WebSocket/STOMP
+
+```text
+Client
+→ STOMP CONNECT 헤더에 JWT 전달
+→ ChannelInterceptor
+→ JWT 서명/만료/사용자 상태 검증
+→ 인증된 사용자만 채팅방 입장/메시지 전송/네고 제안 허용
+```
+
+WebSocket은 일반 REST 요청처럼 `JwtAuthenticationFilter`를 매 메시지마다 타지 않습니다. 그래서 STOMP 연결과 메시지 처리 단계에서 `ChannelInterceptor` 검증이 필요합니다.
 
 ## 예외 상황
 

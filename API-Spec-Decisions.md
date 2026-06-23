@@ -34,9 +34,14 @@ API를 만들기 전에 팀이 헷갈리지 않도록 미리 정한 규칙입니
 ## 3. 인증 규칙
 
 - Public API를 제외하면 JWT 인증이 필요합니다.
+- REST API는 Spring Security Filter Chain에서 JWT 인증 필터를 적용합니다.
+- JWT 인증 필터 이름은 `JwtAuthenticationFilter`를 기본으로 사용합니다.
+- `JwtAuthenticationFilter`는 `Authorization: Bearer {accessToken}` 헤더를 읽고 토큰 서명, 만료 시간, 사용자 상태를 검증합니다.
+- 검증에 성공하면 인증 객체를 `SecurityContext`에 저장합니다.
 - 관리자 API는 관리자 권한이 필요합니다.
 - 판매자 전용 작업은 상품 소유자 또는 판매자 권한 확인이 필요합니다.
 - 채팅 WebSocket은 STOMP ChannelInterceptor에서 JWT를 검증합니다.
+- WebSocket/STOMP 인증은 REST API용 `JwtAuthenticationFilter`가 아니라 `ChannelInterceptor` 책임입니다.
 
 ## 4. 페이지네이션
 

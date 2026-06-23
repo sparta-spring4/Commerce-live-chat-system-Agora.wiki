@@ -41,7 +41,10 @@
 ## 6. 인증과 권한
 
 - 인증이 필요한 API는 JWT 기반 인증을 적용합니다.
+- REST API 인증은 Spring Security Filter Chain에서 `JwtAuthenticationFilter`로 처리합니다.
+- `JwtAuthenticationFilter`는 `OncePerRequestFilter` 기반으로 구현하고, 유효한 토큰이면 인증 정보를 `SecurityContext`에 저장합니다.
 - WebSocket/STOMP 메시지는 ChannelInterceptor에서 JWT를 검증합니다.
+- REST API 인증 필터와 WebSocket ChannelInterceptor의 책임을 혼동하지 않습니다.
 - 익명 사용자는 채팅 메시지와 네고 제안을 보낼 수 없습니다.
 - 관리자 API는 관리자 권한을 요구합니다.
 - 관리자 권한은 `ROOT_ADMIN`, `USER_ADMIN`, `PRODUCT_ADMIN`, `SETTLEMENT_ADMIN`으로 분리합니다.

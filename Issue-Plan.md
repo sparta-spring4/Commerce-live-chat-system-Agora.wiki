@@ -13,6 +13,7 @@
 ### Global/Auth
 
 - [Global] 공통 응답/예외 처리 구성
+- [Auth] Spring Security 설정 및 JWT Filter Chain 구성
 - [Auth] 회원가입/로그인/로그아웃/토큰 재발급 구현
 - [Member] 내 정보 조회 구현
 

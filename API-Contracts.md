@@ -5,6 +5,9 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 ## 공통 규칙
 
 - 인증 필요 API는 `Authorization: Bearer {accessToken}` 헤더를 사용합니다.
+- REST API 인증은 Spring Security Filter Chain의 `JwtAuthenticationFilter`에서 처리합니다.
+- JWT 검증 성공 시 인증 정보를 `SecurityContext`에 저장하고, 이후 API 권한 검사는 이 정보를 기준으로 합니다.
+- WebSocket/STOMP 인증은 REST API 필터가 아니라 STOMP `ChannelInterceptor`에서 처리합니다.
 - 응답은 공통 응답 포맷을 사용합니다.
 - 페이지 조회 API는 `page`, `size`, `sort` 쿼리 파라미터를 사용합니다.
 - 삭제는 기본적으로 soft delete 또는 숨김 처리를 우선합니다.

@@ -2,6 +2,8 @@
 
 API를 만들기 전에 팀이 헷갈리지 않도록 미리 정한 규칙입니다.
 
+이 문서는 API를 어떤 형식으로 만들지 정하는 문서입니다. 어떤 API가 필요한지는 [API 계약](API-Contracts)을 기준으로 확인하고, 상태 변경 가능 여부는 [서비스 정책](Policies)을 기준으로 확인합니다.
+
 ## 1. 경로 규칙
 
 - REST API는 `/api`로 시작합니다.
@@ -83,3 +85,11 @@ NegoOffer PENDING
 가정: 이미지 업로드는 Plus 범위
 MVP 제외: OAuth 로그인
 ```
+
+## 관련 문서
+
+- API 목록과 MVP/Plus 범위: [API 계약](API-Contracts)
+- 인증 책임 분리: [인증/회원 도메인](Domain-Auth-Member)
+- 상태 enum과 상태 전이 기준: [서비스 정책](Policies)
+- 거래/결제 상태 변경 예시: [거래/결제 플로우](Trade-Payment-Flow)
+- WebSocket 목적지와 채팅 인증: [채팅/네고 도메인](Domain-Chat-Nego)

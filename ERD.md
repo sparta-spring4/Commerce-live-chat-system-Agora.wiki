@@ -2,6 +2,8 @@
 
 이 문서는 현재 SA 문서의 ERD를 Wiki 기준으로 풀어쓴 설명입니다. 실제 ERD 이미지를 추가할 수 있으면 이 페이지 상단에 첨부합니다.
 
+이 문서는 Entity 목록과 관계를 확인하는 기준 문서입니다. 왜 이렇게 나누었는지는 [ERD 설계 결정](ERD-Spec-Decisions)에서 확인합니다.
+
 ## 핵심 엔티티
 
 ```text
@@ -90,3 +92,11 @@ erDiagram
     COUPONS ||--o{ COUPON_ISSUE_BATCHES : issued_by_admin
     COUPON_ISSUE_BATCHES ||--o{ COUPON_ISSUES : contains
 ```
+
+## 관련 문서
+
+- Entity 분리 이유와 구현 판단 기준: [ERD 설계 결정](ERD-Spec-Decisions)
+- 상태 enum과 soft delete 정책: [서비스 정책](Policies)
+- 거래/결제/정산 Entity 사용 흐름: [거래/결제/정산 도메인](Domain-Trade-Payment-Settlement)
+- 쿠폰 Entity 사용 흐름: [쿠폰/동시성 도메인](Domain-Coupon-Concurrency)
+- 관리자 계정과 역할 정책: [인증/회원 도메인](Domain-Auth-Member)

@@ -1,5 +1,7 @@
 # 인증/회원 도메인
 
+이 문서는 REST API와 WebSocket/STOMP에서 사용자를 식별하고 권한을 확인하는 기준 문서입니다. API 인증 규칙은 [API 명세 사전 결정](API-Spec-Decisions)과 함께 확인합니다.
+
 ## 한 줄 설명
 
 인증/회원 도메인은 "이 요청을 보낸 사람이 누구인가"를 확인하는 영역입니다.
@@ -100,3 +102,11 @@ WebSocket은 일반 REST 요청처럼 `JwtAuthenticationFilter`를 매 메시지
 - 토큰 없는 내 정보 조회 실패
 - 정지 사용자 접근 실패
 - 관리자 역할별 접근 제어 성공/실패
+
+## 관련 문서
+
+- API 인증 규칙과 공통 응답: [API 명세 사전 결정](API-Spec-Decisions)
+- 인증/관리자 API 목록: [API 계약](API-Contracts)
+- 관리자 역할과 화면 정책: [서비스 정책](Policies)
+- 관리자 계정 분리 이유: [ERD 설계 결정](ERD-Spec-Decisions)
+- 채팅 WebSocket 인증 적용 위치: [채팅/네고 도메인](Domain-Chat-Nego)

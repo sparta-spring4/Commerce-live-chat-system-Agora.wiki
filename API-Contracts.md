@@ -2,6 +2,8 @@
 
 Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구현 후보이고, `Plus`는 시간이 허용될 때 구현합니다.
 
+이 문서는 API의 목록, 권한, MVP/Plus 구분을 확인하는 기준 문서입니다. 요청/응답 포맷과 인증 처리 규칙은 [API 명세 사전 결정](API-Spec-Decisions)을 따르고, 상태 변경 조건은 [서비스 정책](Policies)과 각 도메인 문서를 함께 확인합니다.
+
 ## 공통 규칙
 
 - 인증 필요 API는 `Authorization: Bearer {accessToken}` 헤더를 사용합니다.
@@ -142,3 +144,12 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | Plus | GET | `/api/admin/reports/products` | 상품 신고 내역 조회 | PRODUCT_ADMIN/ROOT_ADMIN |
 | Plus | POST | `/api/admin/reports/products/{reportId}/resolve` | 상품 신고 처리 | PRODUCT_ADMIN/ROOT_ADMIN |
 | MVP | PATCH | `/api/admin/accounts/{userId}/role` | 관리자 권한 변경 | ROOT_ADMIN |
+
+## 관련 문서
+
+- API 경로, 응답, 인증, 페이지네이션 규칙: [API 명세 사전 결정](API-Spec-Decisions)
+- 상태 enum과 권한 정책: [서비스 정책](Policies)
+- 인증과 관리자 권한 구현 기준: [인증/회원 도메인](Domain-Auth-Member)
+- 쿠폰 발급 방식과 중복 방지: [쿠폰/동시성 도메인](Domain-Coupon-Concurrency)
+- 거래/결제 상태 변경 흐름: [거래/결제 플로우](Trade-Payment-Flow)
+- API 구현 작업 후보: [Issue 계획](Issue-Plan)

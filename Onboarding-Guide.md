@@ -61,7 +61,19 @@
 - 실패할 수 있는 상황은 무엇인가?
 - 테스트로 성공과 실패를 모두 확인했는가?
 
-## 6. Issue를 받을 때 보는 방법
+## 6. 기능별로 바로 읽는 문서
+
+| 작업 주제 | 먼저 볼 문서 | 이어서 볼 문서 |
+| --- | --- | --- |
+| 인증/JWT/관리자 로그인 | [인증/회원 도메인](Domain-Auth-Member) | [API 명세 사전 결정](API-Spec-Decisions), [서비스 정책](Policies) |
+| 상품/지역 | [상품/지역 도메인](Domain-Product-Region) | [API 계약](API-Contracts), [ERD 설계 결정](ERD-Spec-Decisions) |
+| 검색/캐싱 | [검색/캐싱 도메인](Domain-Search-Caching) | [캐싱 전략](Caching-Strategy), [Issue 계획](Issue-Plan) |
+| 채팅/네고 | [채팅/네고 도메인](Domain-Chat-Nego) | [채팅/네고 플로우](Chat-Nego-Flow), [인증/회원 도메인](Domain-Auth-Member) |
+| 거래/결제/정산 | [거래/결제/정산 도메인](Domain-Trade-Payment-Settlement) | [거래/결제 플로우](Trade-Payment-Flow), [ERD 설계 결정](ERD-Spec-Decisions) |
+| 쿠폰/동시성 | [쿠폰/동시성 도메인](Domain-Coupon-Concurrency) | [동시성 전략](Concurrency-Strategy), [서비스 정책](Policies) |
+| 후기/관리자 | [후기/스마일지수/신고/관리자 도메인](Domain-Review-Admin) | [서비스 정책](Policies), [인증/회원 도메인](Domain-Auth-Member) |
+
+## 7. Issue를 받을 때 보는 방법
 
 Issue 제목이 `[Payment] 결제 검증 및 확정 구현`이라면 다음 순서로 읽습니다.
 
@@ -71,7 +83,7 @@ Issue 제목이 `[Payment] 결제 검증 및 확정 구현`이라면 다음 순�
 4. [서비스 정책](Policies)의 상태 enum
 5. [코드 컨벤션](CodeConvention)
 
-## 7. 모르면 어떻게 하나요?
+## 8. 모르면 어떻게 하나요?
 
 추측해서 구현하지 않습니다.
 

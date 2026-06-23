@@ -53,6 +53,18 @@ Member 로그인
 - 결제는 거래가 결제 대기 상태일 때만 가능합니다.
 - 정산은 거래가 완료된 뒤 가능합니다.
 
+## 도메인별 기준 문서
+
+| 도메인 | 구현 기준 | 정책/설계 기준 |
+| --- | --- | --- |
+| Auth/Member | [인증/회원 도메인](Domain-Auth-Member) | [API 명세 사전 결정](API-Spec-Decisions), [서비스 정책](Policies) |
+| Product/Region | [상품/지역 도메인](Domain-Product-Region) | [ERD 설계 결정](ERD-Spec-Decisions), [API 계약](API-Contracts) |
+| Search/Caching | [검색/캐싱 도메인](Domain-Search-Caching) | [캐싱 전략](Caching-Strategy), [Issue 계획](Issue-Plan) |
+| Chat/Nego | [채팅/네고 도메인](Domain-Chat-Nego) | [채팅/네고 플로우](Chat-Nego-Flow), [서비스 정책](Policies) |
+| Trade/Payment/Settlement | [거래/결제/정산 도메인](Domain-Trade-Payment-Settlement) | [거래/결제 플로우](Trade-Payment-Flow), [ERD 설계 결정](ERD-Spec-Decisions) |
+| Coupon/Concurrency | [쿠폰/동시성 도메인](Domain-Coupon-Concurrency) | [동시성 전략](Concurrency-Strategy), [서비스 정책](Policies) |
+| Review/Admin | [후기/스마일지수/신고/관리자 도메인](Domain-Review-Admin) | [서비스 정책](Policies), [인증/회원 도메인](Domain-Auth-Member) |
+
 ## AI가 구현할 때 주의할 점
 
 - 한 도메인의 Entity를 다른 도메인에서 마음대로 수정하지 않습니다.

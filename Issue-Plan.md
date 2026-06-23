@@ -2,6 +2,8 @@
 
 이 문서는 GitHub Issue 생성 전 검토용입니다. 사용자가 API 목록과 작업 단위를 승인한 뒤 Issue로 생성합니다.
 
+Issue를 만들 때는 이 문서만 보고 바로 구현하지 않습니다. 작업 대상 도메인 문서, [API 계약](API-Contracts), [서비스 정책](Policies)을 함께 확인한 뒤 Issue 본문에 성공 조건과 예외 조건을 적습니다.
+
 ## Issue 생성 원칙
 
 - Issue 하나는 하나의 도메인 기능 또는 검증 가능한 작업 단위로 만듭니다.
@@ -80,3 +82,11 @@
 - [ProductAdmin] 상품 신고 처리 구현
 - [Deploy] Docker/AWS/GitHub Actions CI/CD 구성
 - [Index] 검색 쿼리 인덱스 최적화 및 EXPLAIN 비교
+
+## 관련 문서
+
+- API 목록과 권한: [API 계약](API-Contracts)
+- 상태 enum과 정책: [서비스 정책](Policies)
+- 작업 브랜치와 PR 규칙: [GitHub 규칙](Github-Rules)
+- MVP/Plus 범위: [MVP](MVP)
+- 도메인별 구현 기준: [도메인 개요](Domain-Overview)

@@ -26,7 +26,7 @@
 - EXPLAIN 기반 실행 계획 분석
 - WebSocket/STOMP 기반 구매자-판매자 실시간 채팅
 - Redis Pub/Sub 기반 분산 채팅 메시지 전달
-- Docker, AWS, GitHub Actions 기반 CI/CD
+- AWS, GitHub Actions 기반 CI/CD
 
 ## 이후 확장
 

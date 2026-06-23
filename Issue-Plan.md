@@ -58,16 +58,20 @@
 
 - [Review] 거래 후기 작성/조회 구현
 - [SmileScore] 스마일지수 조회 및 평가 반영 구현
-- [Admin] 상품 목록/숨김 처리 구현
-- [Admin] 결제/환불 목록 조회 구현
-- [Admin] 판매자 정산 실행 구현
-- [Admin] 관리자 권한 변경 구현
+- [Admin] 관리자 로그인/로그아웃/내 정보 조회 구현
+- [Admin] 역할별 관리자 대시보드 분기 구현
+- [UserAdmin] 사용자 목록/상태 변경 구현
+- [ProductAdmin] 상품 목록/숨김 처리 구현
+- [SettlementAdmin] 결제/환불 목록 조회 구현
+- [SettlementAdmin] 판매자 정산 실행 구현
+- [RootAdmin] 관리자 권한 변경 구현
 
 ## Plus Issue 후보
 
 - [Product] 상품 이미지 업로드 구현
 - [Like] 찜 등록/취소/목록 구현
 - [Report] 유저/상품 신고 구현
-- [Admin] 신고 처리 구현
+- [UserAdmin] 유저 신고 처리 구현
+- [ProductAdmin] 상품 신고 처리 구현
 - [Deploy] Docker/AWS/GitHub Actions CI/CD 구성
 - [Index] 검색 쿼리 인덱스 최적화 및 EXPLAIN 비교

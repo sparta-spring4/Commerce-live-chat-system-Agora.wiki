@@ -48,7 +48,7 @@ SELLING/HIDDEN/DELETED는 관리자나 판매자 작업에 따라 바뀔 수 있
 - `GET /api/products/{productId}`
 - `PATCH /api/products/{productId}`
 - `DELETE /api/products/{productId}`
-- `GET /api/members/me/products`
+- `GET /api/users/me/products`
 - `GET /api/regions`
 
 ## 구현 규칙

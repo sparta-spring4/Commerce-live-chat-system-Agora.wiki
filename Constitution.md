@@ -44,6 +44,9 @@
 - WebSocket/STOMP 메시지는 ChannelInterceptor에서 JWT를 검증합니다.
 - 익명 사용자는 채팅 메시지와 네고 제안을 보낼 수 없습니다.
 - 관리자 API는 관리자 권한을 요구합니다.
+- 관리자 권한은 `ROOT_ADMIN`, `USER_ADMIN`, `PRODUCT_ADMIN`, `SETTLEMENT_ADMIN`으로 분리합니다.
+- 일반 사용자 로그인과 관리자 로그인은 분리합니다.
+- 관리자 로그인 후 역할에 따라 다른 관리자 화면과 API 접근 권한을 제공합니다.
 
 ## 7. 협업과 기록
 

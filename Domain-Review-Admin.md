@@ -19,6 +19,7 @@
 - 관리자 상품 숨김
 - 관리자 결제/환불/정산 조회
 - 관리자 권한 변경
+- 역할별 관리자 화면 분리
 
 ## 스마일지수
 
@@ -30,18 +31,25 @@ SA 문서에는 사용자가 평가하지 않으면 기본 60점을 자동 반�
 
 - `POST /api/reviews`
 - `GET /api/trades/{tradeId}/reviews`
-- `GET /api/members/{memberId}/smile-score`
+- `GET /api/users/{userId}/smile-score`
 - `POST /api/trades/{tradeId}/rating-request-message`
 - `POST /api/reports/users`
 - `POST /api/reports/products`
+- `POST /api/admin/auth/login`
+- `GET /api/admin/me`
+- `GET /api/admin/dashboard`
+- `GET /api/admin/users`
+- `PATCH /api/admin/users/{userId}/status`
 - `GET /api/admin/products`
 - `PATCH /api/admin/products/{productId}/hide`
 - `GET /api/admin/payments`
 - `GET /api/admin/refunds`
 - `POST /api/admin/settlements/{settlementId}/settle`
-- `GET /api/admin/reports`
-- `POST /api/admin/reports/{reportId}/resolve`
-- `PATCH /api/admin/accounts/{memberId}/role`
+- `GET /api/admin/reports/users`
+- `POST /api/admin/reports/users/{reportId}/resolve`
+- `GET /api/admin/reports/products`
+- `POST /api/admin/reports/products/{reportId}/resolve`
+- `PATCH /api/admin/accounts/{userId}/role`
 
 ## 구현 규칙
 
@@ -49,6 +57,11 @@ SA 문서에는 사용자가 평가하지 않으면 기본 60점을 자동 반�
 - 거래 완료 후에만 후기를 작성할 수 있습니다.
 - 같은 거래에 같은 사용자가 중복 후기를 작성할 수 없습니다.
 - 관리자 API는 관리자 권한이 필요합니다.
+- `ROOT_ADMIN`은 모든 관리자 기능에 접근할 수 있습니다.
+- `USER_ADMIN`은 사용자 목록, 사용자 상태 변경, 유저 신고 처리만 담당합니다.
+- `PRODUCT_ADMIN`은 상품 목록, 신고 상품 조회, 상품 숨김, 상품 신고 처리만 담당합니다.
+- `SETTLEMENT_ADMIN`은 결제 목록, 환불 목록, 정산 실행만 담당합니다.
+- 관리자 로그인 후 역할에 따라 다른 관리자 화면을 보여줍니다.
 - 상품 숨김은 삭제와 구분합니다.
 - 결제 후 판매자 일방 취소는 관리자 검토 대상입니다.
 
@@ -58,6 +71,7 @@ SA 문서에는 사용자가 평가하지 않으면 기본 60점을 자동 반�
 - 완료되지 않은 거래의 후기 작성
 - 중복 후기 작성
 - 일반 사용자의 관리자 API 접근
+- 권한 없는 관리자의 다른 관리자 기능 접근
 - 이미 처리된 신고 재처리
 
 ## 테스트 기준
@@ -68,3 +82,4 @@ SA 문서에는 사용자가 평가하지 않으면 기본 60점을 자동 반�
 - 스마일지수 반영 확인
 - 관리자 상품 숨김 성공
 - 일반 사용자 관리자 API 접근 실패
+- 관리자 역할별 접근 제어 성공/실패

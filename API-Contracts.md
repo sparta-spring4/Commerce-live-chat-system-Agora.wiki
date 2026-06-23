@@ -17,10 +17,10 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | MVP | POST | `/api/auth/login` | 로그인 | Public |
 | MVP | POST | `/api/auth/logout` | 로그아웃 | User |
 | MVP | POST | `/api/auth/reissue` | 토큰 재발급/로그인 유지 | Public 또는 Refresh Token |
-| MVP | GET | `/api/members/me` | 내 정보 조회 | User |
-| Plus | PATCH | `/api/members/me/password` | 비밀번호 변경 | User |
-| Plus | PATCH | `/api/members/me/profile` | 프로필 수정 | User |
-| Plus | PUT | `/api/members/me/regions` | 관심 지역 수정 | User |
+| MVP | GET | `/api/users/me` | 내 정보 조회 | User |
+| Plus | PATCH | `/api/users/me/password` | 비밀번호 변경 | User |
+| Plus | PATCH | `/api/users/me/profile` | 프로필 수정 | User |
+| Plus | PUT | `/api/users/me/regions` | 관심 지역 수정 | User |
 
 ## 지역
 
@@ -37,11 +37,11 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | MVP | GET | `/api/products/{productId}` | 상품 상세 조회 | Public 또는 User |
 | MVP | PATCH | `/api/products/{productId}` | 상품 수정 | Seller |
 | MVP | DELETE | `/api/products/{productId}` | 상품 삭제/숨김 | Seller |
-| MVP | GET | `/api/members/me/products` | 내가 등록한 상품 목록 | User |
+| MVP | GET | `/api/users/me/products` | 내가 등록한 상품 목록 | User |
 | Plus | POST | `/api/products/{productId}/images` | 상품 이미지 업로드 | Seller |
 | Plus | POST | `/api/products/{productId}/likes` | 찜 등록 | User |
 | Plus | DELETE | `/api/products/{productId}/likes` | 찜 취소 | User |
-| Plus | GET | `/api/members/me/likes` | 찜 목록 조회 | User |
+| Plus | GET | `/api/users/me/likes` | 찜 목록 조회 | User |
 
 ## 검색/캐싱
 
@@ -52,7 +52,7 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | MVP | GET | `/api/search/keywords/realtime` | 실시간 인기 검색어 | Public |
 | MVP | GET | `/api/search/keywords/daily` | 일간 인기 검색어 | Public |
 | MVP | GET | `/api/search/keywords/weekly` | 주간 인기 검색어 | Public |
-| Plus | GET | `/api/admin/search/performance` | 검색 성능 비교 결과 조회 | Admin |
+| Plus | GET | `/api/admin/search/performance` | 검색 성능 비교 결과 조회 | ROOT_ADMIN |
 
 ## 채팅
 
@@ -77,7 +77,7 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | MVP | POST | `/api/nego-offers/{offerId}/extension-request` | 판매자 제안 연장 요청 | Seller |
 | MVP | POST | `/api/nego-offers/{offerId}/extension-approve` | 구매자 연장 승인 | Buyer |
 | MVP | POST | `/api/nego-offers/{offerId}/extension-reject` | 구매자 연장 거절 | Buyer |
-| MVP | POST | `/api/nego-offers/{offerId}/expire` | 네고 만료 처리 | System/Admin |
+| MVP | POST | `/api/nego-offers/{offerId}/expire` | 네고 만료 처리 | System/ROOT_ADMIN |
 
 ## 거래/결제
 
@@ -89,9 +89,9 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | MVP | POST | `/api/payments/confirm` | 결제 검증 및 확정 | Buyer |
 | MVP | POST | `/api/payments/webhook` | PG 웹훅 수신 | PortOne |
 | MVP | POST | `/api/trades/{tradeId}/complete` | 거래 완료 처리 | Participant |
-| MVP | POST | `/api/trades/{tradeId}/expire-reservation` | 구매자 미결제 예약 만료 처리 | System/Admin |
-| MVP | POST | `/api/payments/{paymentId}/refund` | 결제 환불 요청 | Participant/Admin |
-| Plus | GET | `/api/payments/{paymentId}/refund` | 환불 상태 조회 | Participant/Admin |
+| MVP | POST | `/api/trades/{tradeId}/expire-reservation` | 구매자 미결제 예약 만료 처리 | System/ROOT_ADMIN |
+| MVP | POST | `/api/payments/{paymentId}/refund` | 결제 환불 요청 | Participant/SETTLEMENT_ADMIN/ROOT_ADMIN |
+| Plus | GET | `/api/payments/{paymentId}/refund` | 환불 상태 조회 | Participant/SETTLEMENT_ADMIN/ROOT_ADMIN |
 
 ## 후기/스마일지수
 
@@ -99,7 +99,7 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | --- | --- | --- | --- | --- |
 | MVP | POST | `/api/reviews` | 거래 후기 작성 | Participant |
 | MVP | GET | `/api/trades/{tradeId}/reviews` | 거래 후기 조회 | Participant |
-| MVP | GET | `/api/members/{memberId}/smile-score` | 스마일지수 조회 | Public 또는 User |
+| MVP | GET | `/api/users/{userId}/smile-score` | 스마일지수 조회 | Public 또는 User |
 | MVP | POST | `/api/trades/{tradeId}/rating-request-message` | 평가 요청 메시지 자동 발송 | System |
 
 ## 선착순 이벤트/쿠폰
@@ -108,7 +108,7 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | --- | --- | --- | --- | --- |
 | MVP | GET | `/api/coupon-events` | 진행중 이벤트 목록 | Public 또는 User |
 | MVP | POST | `/api/coupon-events/{eventId}/issue` | 선착순 쿠폰 발급 | User |
-| MVP | GET | `/api/members/me/coupons` | 내 쿠폰 목록 | User |
+| MVP | GET | `/api/users/me/coupons` | 내 쿠폰 목록 | User |
 
 ## 신고/관리자
 
@@ -116,11 +116,19 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | --- | --- | --- | --- | --- |
 | Plus | POST | `/api/reports/users` | 유저 신고 | User |
 | Plus | POST | `/api/reports/products` | 상품 신고 | User |
-| MVP | GET | `/api/admin/products` | 상품 목록/신고 상품 조회 | Admin |
-| MVP | PATCH | `/api/admin/products/{productId}/hide` | 상품 숨김 처리 | Admin |
-| MVP | GET | `/api/admin/payments` | 결제 목록/상태 조회 | Admin |
-| MVP | GET | `/api/admin/refunds` | 환불 목록 조회 | Admin |
-| MVP | POST | `/api/admin/settlements/{settlementId}/settle` | 판매자 정산 실행 | Admin |
-| Plus | GET | `/api/admin/reports` | 신고 내역 조회 | Admin |
-| Plus | POST | `/api/admin/reports/{reportId}/resolve` | 신고 처리 | Admin |
-| MVP | PATCH | `/api/admin/accounts/{memberId}/role` | 관리자 권한 변경 | Admin |
+| MVP | POST | `/api/admin/auth/login` | 관리자 로그인 | Public |
+| MVP | POST | `/api/admin/auth/logout` | 관리자 로그아웃 | ANY_ADMIN |
+| MVP | GET | `/api/admin/me` | 내 관리자 정보와 역할 조회 | ANY_ADMIN |
+| MVP | GET | `/api/admin/dashboard` | 역할별 관리자 대시보드 정보 조회 | ANY_ADMIN |
+| MVP | GET | `/api/admin/users` | 사용자 목록/상태 조회 | USER_ADMIN/ROOT_ADMIN |
+| MVP | PATCH | `/api/admin/users/{userId}/status` | 사용자 정지/해제/상태 변경 | USER_ADMIN/ROOT_ADMIN |
+| MVP | GET | `/api/admin/products` | 상품 목록/신고 상품 조회 | PRODUCT_ADMIN/ROOT_ADMIN |
+| MVP | PATCH | `/api/admin/products/{productId}/hide` | 상품 숨김 처리 | PRODUCT_ADMIN/ROOT_ADMIN |
+| MVP | GET | `/api/admin/payments` | 결제 목록/상태 조회 | SETTLEMENT_ADMIN/ROOT_ADMIN |
+| MVP | GET | `/api/admin/refunds` | 환불 목록 조회 | SETTLEMENT_ADMIN/ROOT_ADMIN |
+| MVP | POST | `/api/admin/settlements/{settlementId}/settle` | 판매자 정산 실행 | SETTLEMENT_ADMIN/ROOT_ADMIN |
+| Plus | GET | `/api/admin/reports/users` | 유저 신고 내역 조회 | USER_ADMIN/ROOT_ADMIN |
+| Plus | POST | `/api/admin/reports/users/{reportId}/resolve` | 유저 신고 처리 | USER_ADMIN/ROOT_ADMIN |
+| Plus | GET | `/api/admin/reports/products` | 상품 신고 내역 조회 | PRODUCT_ADMIN/ROOT_ADMIN |
+| Plus | POST | `/api/admin/reports/products/{reportId}/resolve` | 상품 신고 처리 | PRODUCT_ADMIN/ROOT_ADMIN |
+| MVP | PATCH | `/api/admin/accounts/{userId}/role` | 관리자 권한 변경 | ROOT_ADMIN |

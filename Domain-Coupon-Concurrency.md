@@ -40,7 +40,7 @@ TTL:
 
 - `GET /api/coupon-events`
 - `POST /api/coupon-events/{eventId}/issue`
-- `GET /api/members/me/coupons`
+- `GET /api/users/me/coupons`
 
 ## 구현 규칙
 

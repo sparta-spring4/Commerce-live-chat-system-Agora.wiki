@@ -109,6 +109,12 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | MVP | GET | `/api/coupon-events` | 진행중 이벤트 목록 | Public 또는 User |
 | MVP | POST | `/api/coupon-events/{eventId}/issue` | 선착순 쿠폰 발급 | User |
 | MVP | GET | `/api/users/me/coupons` | 내 쿠폰 목록 | User |
+| MVP | POST | `/api/admin/coupons` | 관리자 쿠폰 정책 생성 | USER_ADMIN/ROOT_ADMIN |
+| MVP | GET | `/api/admin/coupons` | 관리자 쿠폰 정책 목록 조회 | USER_ADMIN/ROOT_ADMIN |
+| MVP | GET | `/api/admin/coupons/{couponId}` | 관리자 쿠폰 정책 상세 조회 | USER_ADMIN/ROOT_ADMIN |
+| MVP | POST | `/api/admin/coupons/{couponId}/issue` | 관리자가 지정 사용자들에게 쿠폰 발급 | USER_ADMIN/ROOT_ADMIN |
+| MVP | POST | `/api/admin/coupons/{couponId}/broadcast` | 관리자가 전체 사용자에게 쿠폰 발송 | USER_ADMIN/ROOT_ADMIN |
+| Plus | GET | `/api/admin/coupons/{couponId}/issues` | 관리자 쿠폰 발급 내역 조회 | USER_ADMIN/ROOT_ADMIN |
 
 ## 신고/관리자
 

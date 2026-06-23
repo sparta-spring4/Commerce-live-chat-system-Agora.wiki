@@ -50,6 +50,10 @@
 
 - [Coupon] 선착순 이벤트 목록 조회 구현
 - [Coupon] 사용자당 1회 쿠폰 발급 구현
+- [CouponAdmin] 관리자 쿠폰 정책 생성/조회 구현
+- [CouponAdmin] 지정 사용자 쿠폰 발급 구현
+- [CouponAdmin] 전체 사용자 쿠폰 발송 구현
+- [CouponAdmin] 쿠폰 발급 내역 조회 구현
 - [Concurrency] 동시성 실패 재현 테스트 작성
 - [Concurrency] Redis Lock 기반 쿠폰 발급 제어 구현
 - [Concurrency] 100명 동시 요청/30개 발급 검증 테스트 작성

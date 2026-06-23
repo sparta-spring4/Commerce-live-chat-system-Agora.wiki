@@ -29,6 +29,7 @@ USER_BLOCKS
 COUPON_EVENTS
 COUPONS
 COUPON_ISSUES
+COUPON_ISSUE_BATCHES
 ```
 
 ## 관계 설명
@@ -55,6 +56,8 @@ COUPON_ISSUES
 - `SETTLEMENT_ADMIN`은 결제, 환불, 정산을 처리합니다.
 - `ROOT_ADMIN`은 모든 관리자 기능과 관리자 권한 변경을 처리합니다.
 - 쿠폰 이벤트는 여러 쿠폰 발급 내역을 가집니다.
+- 쿠폰은 선착순 이벤트, 관리자 지정 발급, 전체 발송 방식으로 발급될 수 있습니다.
+- 관리자 전체 발송이나 지정 발급은 발급 배치 기록을 남길 수 있습니다.
 
 ## Mermaid 초안
 
@@ -84,4 +87,6 @@ erDiagram
     USERS ||--o{ USER_BLOCKS : blocked_by_admin
     COUPON_EVENTS ||--o{ COUPONS : provides
     COUPONS ||--o{ COUPON_ISSUES : issued_as
+    COUPONS ||--o{ COUPON_ISSUE_BATCHES : issued_by_admin
+    COUPON_ISSUE_BATCHES ||--o{ COUPON_ISSUES : contains
 ```

@@ -89,3 +89,35 @@ ADMIN_ACCOUNTS
 ```
 
 돈이 실제로 들어오지 않았는데 관리자가 수동으로 결제완료 처리하는 위험을 막기 위한 결정입니다.
+
+## 9. 쿠폰은 발급 방식을 분리합니다.
+
+쿠폰은 반드시 선착순 이벤트로만 발급되지 않습니다.
+
+```text
+FIRST_COME
+  사용자가 직접 참여해 선착순으로 받는 쿠폰
+
+TARGETED
+  관리자가 지정한 사용자 목록에 발급하는 쿠폰
+
+BROADCAST
+  관리자가 전체 사용자에게 발송하는 쿠폰
+```
+
+`COUPONS`는 쿠폰 정책을 나타내고, `COUPON_ISSUES`는 실제 사용자에게 발급된 쿠폰 1장을 나타냅니다.
+
+관리자 발급은 여러 명에게 한 번에 발급될 수 있으므로 `COUPON_ISSUE_BATCHES` 같은 배치 기록 엔티티를 둘 수 있습니다.
+
+```text
+COUPON_ISSUE_BATCHES
+  coupon_id
+  admin_account_id
+  issue_type = TARGETED / BROADCAST
+  requested_count
+  success_count
+  skipped_count
+  failed_count
+```
+
+선착순 발급은 Redis Lock으로 수량 초과를 막고, 관리자 발급은 대상자 검증과 중복 발급 방지를 우선합니다.

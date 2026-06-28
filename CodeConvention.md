@@ -74,3 +74,4 @@ domain/
 - 핵심 비즈니스 로직은 테스트를 작성합니다.
 - 테스트 코드는 given/when/then 패턴을 사용합니다.
 - 동시성 기능은 실패 재현 테스트와 해결 후 성공 테스트를 모두 작성합니다.
+- Repository slice 테스트는 공통 테스트 설정을 사용해 Querydsl 인프라를 import하고 기본 `data.sql` 로딩으로 인한 fixture 충돌을 피합니다.

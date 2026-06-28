@@ -27,7 +27,8 @@
 ```text
 ACTIVE      정상 사용자
 SUSPENDED   정지된 사용자
-WITHDRAWN   탈퇴한 사용자
+BLOCKED     차단된 사용자
+DELETED     탈퇴/삭제된 사용자
 ```
 
 ## 주요 API
@@ -54,6 +55,9 @@ WITHDRAWN   탈퇴한 사용자
 - 요청 body에 들어온 `userId`를 인증 근거로 믿지 않습니다.
 - 로그인한 사용자 ID는 SecurityContext 또는 인증 객체에서 꺼냅니다.
 - WebSocket/STOMP 인증은 HTTP Filter가 아니라 STOMP `ChannelInterceptor`에서 JWT를 검증합니다.
+- `ACTIVE` 상태이고 `deletedAt`이 없는 사용자만 새 행동을 할 수 있습니다.
+- 정지/차단/탈퇴 사용자는 상품 등록·수정, 채팅방 생성, 메시지 전송, 네고 제안, 신고 생성, 거래 시작, 쿠폰 발급 같은 새 행동을 할 수 없습니다.
+- 과거 거래·채팅·신고처럼 기록 보존이 필요한 조회는 별도 정책에 따라 참여자 또는 관리자에게 허용할 수 있습니다.
 
 ## 인증 흐름
 
@@ -90,6 +94,7 @@ WebSocket은 일반 REST 요청처럼 `JwtAuthenticationFilter`를 매 메시지
 - 토큰 만료
 - 토큰 위조
 - 정지된 계정
+- 차단된 계정
 - 탈퇴한 계정
 - 권한 없는 관리자 화면 접근
 

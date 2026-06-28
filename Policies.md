@@ -2,6 +2,8 @@
 
 이 문서는 상태 enum, 권한, 쿠폰, 거래 원칙처럼 여러 도메인이 함께 따라야 하는 정책의 기준 문서입니다. 구현 세부 흐름은 각 도메인 문서와 플로우 문서에서 확인합니다.
 
+정책 결정의 배경은 [Decisions](Decisions), 항상 지켜야 하는 규칙은 [Invariants](Invariants), 상태별 허용 전이는 [State-Transitions](State-Transitions)를 함께 확인합니다.
+
 ## 상태 enum
 
 ### ProductStatus

@@ -87,6 +87,12 @@ Wiki는 같은 내용을 여러 곳에 반복해서 적기보다, 각 문서가 
 - [GitHub 규칙](Github-Rules)
 - [AI 워크플로우](AI-Workflow)
 
+### 정책 결정과 검증 기준
+
+- [Decisions](Decisions)
+- [Invariants](Invariants)
+- [State-Transitions](State-Transitions)
+
 ## 운영 원칙
 
 - Notion은 회의, SA 초안, 임시 정리 공간으로 사용합니다.

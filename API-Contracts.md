@@ -64,6 +64,7 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | 우선순위 | Method | Path | 기능 | 권한 |
 | --- | --- | --- | --- | --- |
 | MVP | POST | `/api/chat/rooms` | 채팅방 생성 | User |
+| MVP | POST | `/api/chat/rooms/products/{productId}` | 상품 기준 채팅방 생성/조회 | User |
 | MVP | GET | `/api/chat/rooms` | 내 채팅방 목록 | User |
 | MVP | GET | `/api/chat/rooms/{roomId}/messages` | 채팅 메시지 조회 | Participant |
 | MVP | PATCH | `/api/chat/rooms/{roomId}/read` | 메시지 읽음 처리 | Participant |
@@ -104,7 +105,7 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | --- | --- | --- | --- | --- |
 | MVP | POST | `/api/reviews` | 거래 후기 작성 | Participant |
 | MVP | GET | `/api/trades/{tradeId}/reviews` | 거래 후기 조회 | Participant |
-| MVP | GET | `/api/users/{userId}/smile-score` | 스마일지수 조회 | Public 또는 User |
+| MVP | GET | `/api/users/{userId}/smile-score` | 스마일지수 조회 | User |
 | MVP | POST | `/api/trades/{tradeId}/rating-request-message` | 평가 요청 메시지 자동 발송 | System |
 
 ## 선착순 이벤트/쿠폰

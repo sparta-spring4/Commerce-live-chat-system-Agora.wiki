@@ -20,7 +20,7 @@
 
 ## 거래 (Trade)
 - INV-T1. 한 상품에 동시에 진행 중(CANCELLED 아님)인 거래는 **최대 1건**이다.
-- INV-T2. 거래가 CANCELLED/EXPIRED되면 상품은 SELLING으로 복귀한다.
+- INV-T2. **결제 전(PAYMENT_PENDING)** 거래가 CANCELLED/EXPIRED되면 상품은 SELLING으로 복귀한다. 결제 완료(PAID) 후 환불로 CANCELLED되는 경우 상품은 SOLD를 유지한다(ADR-0006, 재상장은 판매자 별도 액션).
 - INV-T3. COMPLETED 거래는 되돌릴 수 없다(정산 연계).
 
 ## 상품 (Product)

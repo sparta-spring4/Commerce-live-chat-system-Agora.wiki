@@ -41,12 +41,13 @@
 |---|---|
 | OFFER_ACCEPTED | PAYMENT_PENDING, CANCELLED |
 | PAYMENT_PENDING | PAID, EXPIRED, CANCELLED |
-| PAID | COMPLETED, CANCELLED(환불 시) |
+| PAID | COMPLETED, CANCELLED(환불 시) → 상품 SOLD 유지 |
 | COMPLETED | — (종료) |
-| EXPIRED | — (종료) → 상품 SELLING 복귀 |
-| CANCELLED | — (종료) → 상품 SELLING 복귀 |
+| EXPIRED | — (종료) → 결제 전(PAYMENT_PENDING) 만료만 상품 SELLING 복귀 |
+| CANCELLED | — (종료) → 결제 전(PAYMENT_PENDING) 취소만 상품 SELLING 복귀 |
 
-- CANCELLED/EXPIRED 시 상품 RESERVED→SELLING 복귀(INV-T2).
+- 결제 전(PAYMENT_PENDING) 취소/만료 시에만 상품 RESERVED→SELLING 복귀(INV-T2).
+- **결제 완료(PAID) 후 환불로 CANCELLED되는 경우 상품은 SOLD를 유지한다(ADR-0006). 재상장은 판매자의 별도 수동 액션이다.**
 - COMPLETED는 종료(되돌리기 불가, 정산 연계).
 
 ## 상품 ProductStatus
@@ -55,13 +56,14 @@
 | from | 허용 to |
 |---|---|
 | SELLING | RESERVED, HIDDEN, DELETED |
-| RESERVED | SELLING(거래 취소/만료), SOLD(거래 완료), CANCELLED 없음 |
-| SOLD | — (종료) |
+| RESERVED | SELLING(결제 전 거래 취소/만료), SOLD(결제 완료), CANCELLED 없음 |
+| SOLD | — (종료, 환불되어도 유지) |
 | HIDDEN | SELLING(재노출), DELETED |
 | DELETED | — (종료) |
 
 - 수정/삭제는 SELLING에서만(INV-P1).
-- RESERVED→SELLING은 거래 취소/만료로만 발생(INV-T2).
+- RESERVED→SELLING은 결제 전(PAYMENT_PENDING) 거래 취소/만료로만 발생(INV-T2).
+- SOLD는 종료 상태로, 환불(PAID→CANCELLED)되어도 SELLING으로 되돌아가지 않는다(ADR-0006).
 
 ## 신고 ReportStatus
 `PENDING / RESOLVED / REJECTED`

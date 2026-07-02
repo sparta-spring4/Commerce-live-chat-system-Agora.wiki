@@ -46,7 +46,7 @@
 3. [Constitution](Constitution)
 4. [서비스 정책](Policies)
 5. [도메인 개요](Domain-Overview)
-6. 자신이 맡은 도메인 문서
+6. [자신이 맡은 도메인 문서](#6-기능별로-바로-읽는-문서)
 7. [API 계약](API-Contracts)
 8. [코드 컨벤션](CodeConvention)
 9. [GitHub 규칙](Github-Rules)

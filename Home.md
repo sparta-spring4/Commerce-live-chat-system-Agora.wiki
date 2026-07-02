@@ -36,9 +36,9 @@ Wiki는 같은 내용을 여러 곳에 반복해서 적기보다, 각 문서가 
 | --- | --- | --- |
 | 서비스 전체 흐름 | [온보딩 가이드](Onboarding-Guide) | [도메인 개요](Domain-Overview), [용어 사전](Glossary) |
 | 상태 enum과 핵심 정책 | [서비스 정책](Policies) | [거래/결제 플로우](Trade-Payment-Flow), [채팅/네고 플로우](Chat-Nego-Flow) |
-| API 목록과 권한 | [API 계약](API-Contracts) | [API 명세 사전 결정](API-Spec-Decisions), 각 도메인 문서 |
-| Entity 관계 | [ERD](ERD) | [ERD 설계 결정](ERD-Spec-Decisions), 각 도메인 문서 |
-| 구현 시 주의할 업무 규칙 | 각 도메인 문서 | [서비스 정책](Policies), [API 계약](API-Contracts) |
+| API 목록과 권한 | [API 계약](API-Contracts) | [API 명세 사전 결정](API-Spec-Decisions), [각 도메인 문서](#도메인별-인수인계) |
+| Entity 관계 | [ERD](ERD) | [ERD 설계 결정](ERD-Spec-Decisions), [각 도메인 문서](#도메인별-인수인계) |
+| 구현 시 주의할 업무 규칙 | [각 도메인 문서](#도메인별-인수인계) | [서비스 정책](Policies), [API 계약](API-Contracts) |
 | 실제 작업 단위 | [Issue 계획](Issue-Plan) | [MVP](MVP), [API 계약](API-Contracts) |
 
 ### 처음 읽는 순서

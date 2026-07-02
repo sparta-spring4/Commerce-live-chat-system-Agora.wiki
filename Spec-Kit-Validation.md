@@ -23,10 +23,10 @@
 
 ### 보완 완료
 
-- Constitution 문서를 추가해 AI가 따라야 할 우선 원칙을 분리했습니다.
-- API 후보를 기능 목록에서 구현 가능한 API 계약으로 확장했습니다.
-- Issue 생성 전 검토할 작업 단위 계획을 추가했습니다.
-- 구현 중 헷갈릴 수 있는 MVP/Plus 구분을 API 계약에 반영했습니다.
+- [Constitution](Constitution) 문서를 추가해 AI가 따라야 할 우선 원칙을 분리했습니다.
+- API 후보를 기능 목록에서 구현 가능한 [API 계약](API-Contracts)으로 확장했습니다.
+- Issue 생성 전 검토할 작업 단위 계획([Issue 계획](Issue-Plan))을 추가했습니다.
+- 구현 중 헷갈릴 수 있는 MVP/Plus 구분을 [API 계약](API-Contracts)에 반영했습니다.
 
 ## AI 코드 작성 시 사용 순서
 

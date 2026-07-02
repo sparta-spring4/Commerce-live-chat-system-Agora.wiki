@@ -43,8 +43,7 @@ public class Product {
     }
 
     public void reserve() {
-        if (this.status != ProductStatus.SELLING
-                && this.status != ProductStatus.NEGOTIATING) {
+        if (this.status != ProductStatus.SELLING) {
             throw new ServiceException(ProductErrorCode.INVALID_PRODUCT_STATUS);
         }
         this.status = ProductStatus.RESERVED;

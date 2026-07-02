@@ -140,3 +140,4 @@
 - `State-Transitions`·`Invariants`에 INV-T2의 적용 범위를 결제 전 취소/만료로 한정하고, PAID 환불 시 SOLD 유지를 명시.
 - 환불 API 도입 시 상품 상태를 되돌리지 않도록 구현한다(환불 API 자체는 본 범위 밖).
 - 후속: 상품 상태와 결제 상태의 결합(`Trade.markPaid()`가 `product.markSold()` 직접 호출) 분리 검토는 별도 이슈로 다룬다.
+- **후속 구현(코드 확인):** 환불 API(`POST`/`GET /api/payments/{paymentId}/refund`)가 이후 구현되었고, 본 ADR의 결정(SOLD 유지, 상품 상태 자동 복귀 없음)대로 동작합니다.

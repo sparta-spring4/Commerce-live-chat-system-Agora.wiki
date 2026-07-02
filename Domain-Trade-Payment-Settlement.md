@@ -26,9 +26,10 @@
 
 ## 거래 상태
 
+`Trade`는 판매자가 제안을 최종 승인해야 생성되므로 협상중 상태가 없습니다(협상은 `NegoOffer`가 담당).
+
 ```text
-NEGOTIATING       협상중
-OFFER_ACCEPTED    판매자가 제안 최종 승인
+OFFER_ACCEPTED    판매자가 제안 최종 승인(거래 생성)
 PAYMENT_PENDING   결제 대기
 PAID              결제 완료
 COMPLETED         양측 거래 완료
@@ -40,6 +41,7 @@ CANCELLED         거래 취소
 
 ```text
 READY
+CONFIRMING   결제 승인 요청 처리 중(동시 확정 요청 직렬화)
 PAID
 FAILED
 CANCELLED
@@ -74,6 +76,7 @@ FAILED    정산 실패
 - 판매자가 최종 승인한 제안만 거래로 이어집니다.
 - 승인된 구매자만 결제할 수 있습니다.
 - 결제 사전 등록 금액과 실제 결제 금액이 같아야 합니다.
+- 결제 사전 등록 시 쿠폰(`couponId`)을 함께 지정하면 해당 쿠폰을 예약하고 할인 금액을 반영합니다. 쿠폰 예약/사용/해제 정책은 [서비스 정책](Policies)과 [쿠폰/동시성 도메인](Domain-Coupon-Concurrency)을 따릅니다.
 - 결제 검증 성공 후 상품은 `SOLD`가 됩니다.
 - 결제 완료 후 정산 상태는 `HELD`입니다.
 - 양측 거래 완료 후 정산 상태는 `READY`가 됩니다.

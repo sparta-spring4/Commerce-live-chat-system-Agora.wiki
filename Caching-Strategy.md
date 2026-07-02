@@ -16,16 +16,19 @@
 
 ### TTL
 
-- 검색 결과 캐시는 기본 TTL 5분을 사용합니다.
-- 인기 검색어는 집계 기준별로 별도 TTL을 둡니다.
+- 검색 결과 캐시(v2, Redis)는 TTL 60초를 사용합니다(`CacheConfig.cacheManager`).
+- 인기 검색어는 집계 기준별로 별도 TTL을 둡니다: 실시간 1일, 일간 2일, 주간 15일, 중복 검색 방지(dedup) 1분.
 
 ### 캐시 키
 
+검색 캐시는 Spring Cache `@Cacheable`의 캐시 이름 `productSearch`와 아래 key(SpEL)의 조합으로 Redis에 저장됩니다(`ProductSearchCacheLoader`).
+
 ```text
-product:search:v2:{keyword}:{regionId}:{categoryId}:{page}:{size}:{sort}
-popular:keyword:realtime
+search:{keyword}:{regionId}:{category}:{status}:{sido}:{sigungu}:{page}:{size}:{sort}:{direction}
+search:popular
 popular:keyword:daily:{yyyyMMdd}
 popular:keyword:weekly:{yyyyWW}
+popular:keyword:dedup:{userId}:{keyword}
 ```
 
 ## 캐시 무효화
@@ -44,9 +47,8 @@ MVP에서는 단순하고 설명 가능한 정책을 우선합니다.
 
 ## 비교 시나리오
 
-- v1: 캐시 미적용 검색 API
-- v2: Local Memory Cache 적용 검색 API
-- Plus: Redis Cache 적용 검색 API
+- v1(`GET /api/v1/products/search`): 캐시 미적용 검색 API. 매 요청 DB 조회.
+- v2(`GET /api/v2/products/search`): Redis 원격 캐시(`RedisCacheManager`, `@Cacheable`) 적용 검색 API. 캐시 미스일 때만 DB를 조회합니다(Cache-aside).
 
 ## 관련 문서
 

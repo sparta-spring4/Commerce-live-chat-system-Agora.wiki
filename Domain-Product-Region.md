@@ -23,9 +23,10 @@
 
 ## 상품 상태
 
+`ProductStatus`에는 네고 진행중을 나타내는 별도 값이 없습니다. 네고가 진행되는 동안에도 상품 상태는 `SELLING`을 유지합니다.
+
 ```text
-SELLING       판매중
-NEGOTIATING   네고 진행중
+SELLING       판매중(네고 진행 중 포함)
 RESERVED      예약중
 SOLD          판매완료
 HIDDEN        숨김
@@ -35,8 +36,7 @@ DELETED       삭제
 ## 상태 변화
 
 ```text
-SELLING
-→ NEGOTIATING    구매자가 네고를 시작함
+SELLING (네고는 이 상태에서 진행됨, 상품 상태 변화 없음)
 → RESERVED       판매자가 한 구매자를 최종 승인함
 → SOLD           구매자가 결제를 완료함
 
@@ -52,6 +52,19 @@ SELLING/HIDDEN/DELETED는 관리자나 판매자 작업에 따라 바뀔 수 있
 - `DELETE /api/products/{productId}`
 - `GET /api/users/me/products`
 - `GET /api/regions`
+- `GET /api/regions/sido` — 시/도 목록 조회
+- `GET /api/regions/sigungu` — 특정 시/도의 시/군/구 목록 조회
+- `GET /api/regions/dong` — 특정 시/군/구의 읍/면/동 목록 조회
+
+## 지역 데이터
+
+- 지역 시드 데이터는 국토교통부 법정동코드 기준 전국 읍/면/동(시/도-시/군/구-읍/면/동 계단식) 5,066건입니다.
+- 지역 선택은 계단식 선택(시/도 → 시/군/구 → 읍/면/동)을 기본으로 하고, 사용자의 기존 선호 지역을 우선 노출합니다.
+- 상품 검색(`GET /api/products`, `GET /api/v1/products/search`, `GET /api/v2/products/search`)은 `regionId`(읍/면/동 단위) 외에 `sido`, `sigungu` 파라미터로 더 넓은 범위 검색을 지원하며, 우선순위는 `regionId` > `sido`+`sigungu` > `sido`입니다.
+
+## 이미지 저장소
+
+- 상품 이미지 저장소는 `STORAGE_TYPE` 환경변수로 전환됩니다. 로컬은 디스크(`LocalImageStorageClient`), 운영은 AWS S3(`S3ImageStorageClient`)를 사용합니다.
 
 ## 구현 규칙
 

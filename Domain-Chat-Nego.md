@@ -27,8 +27,8 @@
 
 ```text
 PENDING               판매자 응답 대기
-EXTENSION_REQUESTED   판매자가 연장 요청
-EXTENDED              구매자가 연장 승인
+EXTENSION_REQUESTED   구매자가 연장 요청
+EXTENDED              판매자가 연장 승인
 ACCEPTED              판매자가 최종 승인
 REJECTED              판매자가 거절
 EXPIRED               유효시간 만료
@@ -41,7 +41,8 @@ CANCELLED             취소
 구매자 채팅방 생성
 → 구매자 네고 제안
 → 24시간 타이머 시작
-→ 판매자가 수락/거절/연장 요청
+→ 구매자가 연장 요청(제안당 1회 제한) → 판매자가 연장 승인/거절
+→ 판매자가 수락/거절
 → 수락 시 해당 구매자에게만 결제하기 버튼 노출
 → 다른 제안은 자동 만료 또는 거절 처리
 ```
@@ -49,12 +50,16 @@ CANCELLED             취소
 ## 주요 API
 
 - `POST /api/chat/rooms`
+- `POST /api/chat/rooms/products/{productId}`
 - `GET /api/chat/rooms`
 - `GET /api/chat/rooms/{roomId}/messages`
+- `POST /api/chat/rooms/{roomId}/images`
 - `PATCH /api/chat/rooms/{roomId}/read`
 - `POST /api/chat/rooms/{roomId}/nego-offers`
+- `GET /api/chat/rooms/{roomId}/nego-offers/current`
 - `POST /api/nego-offers/{offerId}/accept`
 - `POST /api/nego-offers/{offerId}/reject`
+- `POST /api/nego-offers/{offerId}/cancel`
 - `POST /api/nego-offers/{offerId}/extension-request`
 - `POST /api/nego-offers/{offerId}/extension-approve`
 - `POST /api/nego-offers/{offerId}/extension-reject`
@@ -89,7 +94,9 @@ CANCELLED             취소
 - 이미 수락된 제안에 다시 응답
 - 만료된 제안 수락
 - 판매자가 아닌 사용자가 수락/거절
-- 구매자가 아닌 사용자가 연장 승인
+- 구매자가 아닌 사용자가 연장 요청
+- 판매자가 아닌 사용자가 연장 승인/거절
+- 같은 제안에 두 번째 연장 요청
 
 ## 테스트 기준
 

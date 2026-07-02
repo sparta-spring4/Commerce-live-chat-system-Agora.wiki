@@ -37,6 +37,8 @@ PG 웹훅은 같은 이벤트가 여러 번 올 수 있습니다. 원본 로그�
 PAYMENT_WEBHOOKS
 ```
 
+**구현 현황(확인 필요 아님, 코드로 확인됨):** 이 결정과 달리 실제 코드에는 `PaymentWebhooks` 같은 별도 로그 테이블/엔티티가 없습니다. 웹훅은 `PaymentWebhookVerifier`가 HMAC-SHA256 서명 검증 + 타임스탬프 허용오차만으로 서비스 레벨에서 처리하고, 별도로 원본 로그를 영속화하지 않습니다.
+
 ## 4. 채팅 메시지는 거래 기록과 분리합니다.
 
 채팅은 대화 기록입니다. 거래 상태는 채팅 메시지에 의존하지 않고 별도 Entity에서 관리합니다.
@@ -100,29 +102,16 @@ ADMIN_ACCOUNTS
 FIRST_COME
   사용자가 직접 참여해 선착순으로 받는 쿠폰
 
-TARGETED
-  관리자가 지정한 사용자 목록에 발급하는 쿠폰
+ADMIN_INDIVIDUAL
+  관리자가 지정한 사용자 목록에 개별 발급하는 쿠폰(승인 필요)
 
-BROADCAST
-  관리자가 전체 사용자에게 발송하는 쿠폰
+NEW_SIGNUP
+  enum에 정의는 있으나 신규 가입 자동 발급 로직은 코드에서 확인되지 않음(확인 필요)
 ```
 
-`COUPONS`는 쿠폰 정책을 나타내고, `COUPON_ISSUES`는 실제 사용자에게 발급된 쿠폰 1장을 나타냅니다.
+**구현 현황:** 이 결정은 원래 "정책(`COUPONS`) + 발급 이력(`COUPON_ISSUES`) + 관리자 배치 기록(`COUPON_ISSUE_BATCHES`)"을 분리하는 모델로 작성됐지만, 실제 구현은 슬롯 모델로 대체됐습니다. `CouponEvent`가 이벤트/정책을 나타내고, `Coupon` 한 행이 발급 가능한 쿠폰 슬롯 하나(`AVAILABLE` → `ISSUED` → `PAYMENT_PENDING`/`USED`/`EXPIRED`)를 나타냅니다. 이벤트 승인 시 재고 수만큼 `Coupon` 슬롯이 미리 생성되므로, 별도의 발급 이력/배치 엔티티가 필요하지 않습니다. 관리자 개별 발급 대상자 목록은 승인 요청에 딸린 `AdminCouponApprovalPayload`에 담깁니다.
 
-관리자 발급은 여러 명에게 한 번에 발급될 수 있으므로 `COUPON_ISSUE_BATCHES` 같은 배치 기록 엔티티를 둘 수 있습니다.
-
-```text
-COUPON_ISSUE_BATCHES
-  coupon_id
-  admin_account_id
-  issue_type = TARGETED / BROADCAST
-  requested_count
-  success_count
-  skipped_count
-  failed_count
-```
-
-선착순 발급은 Redis Lock으로 수량 초과를 막고, 관리자 발급은 대상자 검증과 중복 발급 방지를 우선합니다.
+선착순 발급은 Redis Lock으로 수량 초과를 막고, 관리자 개별 발급은 대상자 검증과 `ROOT_ADMIN` 승인을 우선합니다.
 
 ## 관련 문서
 

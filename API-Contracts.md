@@ -32,6 +32,9 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | 우선순위 | Method | Path | 기능 | 권한 |
 | --- | --- | --- | --- | --- |
 | MVP | GET | `/api/regions` | 선택 가능한 지역 목록 검색 | Public 또는 User |
+| MVP | GET | `/api/regions/sido` | 시/도 목록 조회 | Public 또는 User |
+| MVP | GET | `/api/regions/sigungu` | 시/군/구 목록 조회 | Public 또는 User |
+| MVP | GET | `/api/regions/dong` | 읍/면/동 목록 조회 | Public 또는 User |
 
 ## 상품
 
@@ -53,7 +56,7 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | 우선순위 | Method | Path | 기능 | 권한 |
 | --- | --- | --- | --- | --- |
 | MVP | GET | `/api/v1/products/search` | 상품 검색 - 캐시 미적용 | Public 또는 User |
-| MVP | GET | `/api/v2/products/search` | 상품 검색 - Local Memory Cache 적용 | Public 또는 User |
+| MVP | GET | `/api/v2/products/search` | 상품 검색 - Redis 원격 캐시(`@Cacheable`) 적용 | Public 또는 User |
 | MVP | GET | `/api/search/keywords/realtime` | 실시간 인기 검색어 | Public |
 | MVP | GET | `/api/search/keywords/daily` | 일간 인기 검색어 | Public |
 | MVP | GET | `/api/search/keywords/weekly` | 주간 인기 검색어 | Public |
@@ -78,11 +81,13 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | 우선순위 | Method | Path | 기능 | 권한 |
 | --- | --- | --- | --- | --- |
 | MVP | POST | `/api/chat/rooms/{roomId}/nego-offers` | 네고 제안 | Buyer |
+| MVP | GET | `/api/chat/rooms/{roomId}/nego-offers/current` | 채팅방의 현재 진행 중인 네고 제안 조회 | Participant |
 | MVP | POST | `/api/nego-offers/{offerId}/accept` | 판매자 최종 승인 | Seller |
 | MVP | POST | `/api/nego-offers/{offerId}/reject` | 판매자 거절 | Seller |
-| MVP | POST | `/api/nego-offers/{offerId}/extension-request` | 판매자 제안 연장 요청 | Seller |
-| MVP | POST | `/api/nego-offers/{offerId}/extension-approve` | 구매자 연장 승인 | Buyer |
-| MVP | POST | `/api/nego-offers/{offerId}/extension-reject` | 구매자 연장 거절 | Buyer |
+| MVP | POST | `/api/nego-offers/{offerId}/cancel` | 제안 취소(수락된 제안 취소 시 결제 대기 거래도 함께 취소) | Participant |
+| MVP | POST | `/api/nego-offers/{offerId}/extension-request` | 구매자 제안 연장 요청(1회 제한) | Buyer |
+| MVP | POST | `/api/nego-offers/{offerId}/extension-approve` | 판매자 연장 승인(24시간 추가) | Seller |
+| MVP | POST | `/api/nego-offers/{offerId}/extension-reject` | 판매자 연장 거절 | Seller |
 | MVP | POST | `/api/nego-offers/{offerId}/expire` | 네고 만료 처리 | System/ROOT_ADMIN |
 
 ## 거래/결제
@@ -115,12 +120,12 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | MVP | GET | `/api/coupon-events` | 진행중 이벤트 목록 | Public 또는 User |
 | MVP | POST | `/api/coupon-events/{eventId}/issue` | 선착순 쿠폰 발급 | User |
 | MVP | GET | `/api/users/me/coupons` | 내 쿠폰 목록 | User |
-| MVP | POST | `/api/admin/coupons` | 관리자 쿠폰 정책 생성 | USER_ADMIN/ROOT_ADMIN |
-| MVP | GET | `/api/admin/coupons` | 관리자 쿠폰 정책 목록 조회 | USER_ADMIN/ROOT_ADMIN |
-| MVP | GET | `/api/admin/coupons/{couponId}` | 관리자 쿠폰 정책 상세 조회 | USER_ADMIN/ROOT_ADMIN |
-| MVP | POST | `/api/admin/coupons/{couponId}/issue` | 관리자가 지정 사용자들에게 쿠폰 발급 | USER_ADMIN/ROOT_ADMIN |
-| MVP | POST | `/api/admin/coupons/{couponId}/broadcast` | 관리자가 전체 사용자에게 쿠폰 발송 | USER_ADMIN/ROOT_ADMIN |
-| Plus | GET | `/api/admin/coupons/{couponId}/issues` | 관리자 쿠폰 발급 내역 조회 | USER_ADMIN/ROOT_ADMIN |
+| MVP | POST | `/api/admin/coupon-events/requests` | 관리자 쿠폰 이벤트 생성 승인 요청 | SETTLEMENT_ADMIN/ROOT_ADMIN |
+| MVP | GET | `/api/admin/coupon-events` | 관리자 쿠폰 이벤트 목록 조회 | SETTLEMENT_ADMIN/ROOT_ADMIN |
+| MVP | GET | `/api/admin/coupon-events/{eventId}` | 관리자 쿠폰 이벤트 상세 조회 | SETTLEMENT_ADMIN/ROOT_ADMIN |
+| MVP | POST | `/api/admin/coupon-events/{eventId}/issue-requests` | 관리자가 지정 사용자들에게 쿠폰 개별 발급 승인 요청(최대 100명) | SETTLEMENT_ADMIN/ROOT_ADMIN |
+| MVP | POST | `/api/admin/coupon-events/{eventId}/stop-requests` | 관리자 쿠폰 이벤트 중단 승인 요청 | SETTLEMENT_ADMIN/ROOT_ADMIN |
+| MVP | GET | `/api/admin/coupon-events/{eventId}/coupons` | 관리자 쿠폰 이벤트 발급 현황 조회 | SETTLEMENT_ADMIN/ROOT_ADMIN |
 
 ## 신고/관리자
 
@@ -135,7 +140,12 @@ Issue 생성 전 검토용 API 목록입니다. `MVP`는 제출 전 필수 구�
 | MVP | GET | `/api/admin/users` | 사용자 목록/상태 조회 | USER_ADMIN/ROOT_ADMIN |
 | MVP | PATCH | `/api/admin/users/{userId}/status` | 사용자 정지/해제/상태 변경 | USER_ADMIN/ROOT_ADMIN |
 | MVP | GET | `/api/admin/products` | 상품 목록/신고 상품 조회 | PRODUCT_ADMIN/ROOT_ADMIN |
-| MVP | PATCH | `/api/admin/products/{productId}/hide` | 상품 숨김 처리 | PRODUCT_ADMIN/ROOT_ADMIN |
+| MVP | POST | `/api/admin/products/{productId}/hide-requests` | 상품 숨김 승인 요청 생성 | PRODUCT_ADMIN/ROOT_ADMIN |
+| MVP | GET | `/api/admin/approval-requests` | 승인 요청 목록 조회 | ROOT_ADMIN |
+| MVP | GET | `/api/admin/approval-requests/{requestId}` | 승인 요청 상세 조회 | ROOT_ADMIN |
+| MVP | POST | `/api/admin/approval-requests/{requestId}/approve` | 승인 요청 승인(상품 숨김 등 실제 처리 실행) | ROOT_ADMIN |
+| MVP | POST | `/api/admin/approval-requests/{requestId}/reject` | 승인 요청 반려 | ROOT_ADMIN |
+| MVP | GET | `/api/admin/my-approval-requests` | 내가 생성한 승인 요청 목록 조회 | ANY_ADMIN |
 | MVP | GET | `/api/admin/payments` | 결제 목록/상태 조회 | SETTLEMENT_ADMIN/ROOT_ADMIN |
 | MVP | POST | `/api/admin/payments/{paymentId}/verify` | 관리자 결제 재검증/PG 상태 동기화 | SETTLEMENT_ADMIN/ROOT_ADMIN |
 | MVP | GET | `/api/admin/refunds` | 환불 목록 조회 | SETTLEMENT_ADMIN/ROOT_ADMIN |

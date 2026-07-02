@@ -26,17 +26,20 @@
 
 ## 캐시 키
 
+검색 캐시는 Spring Cache `@Cacheable`의 캐시 이름 `productSearch`와 아래 key(SpEL)의 조합으로 Redis에 저장됩니다.
+
 ```text
-product:search:v2:{keyword}:{regionId}:{categoryId}:{page}:{size}:{sort}
-popular:keyword:realtime
+search:{keyword}:{regionId}:{category}:{status}:{sido}:{sigungu}:{page}:{size}:{sort}:{direction}
+search:popular
 popular:keyword:daily:{yyyyMMdd}
 popular:keyword:weekly:{yyyyWW}
+popular:keyword:dedup:{userId}:{keyword}
 ```
 
 ## TTL
 
-- 검색 결과 캐시: 5분
-- 인기 검색어: 집계 기준별로 별도 관리
+- 검색 결과 캐시(v2, Redis): 60초
+- 인기 검색어: 실시간 1일, 일간 2일, 주간 15일, 중복 검색 방지(dedup) 1분
 
 ## 주요 API
 
@@ -49,7 +52,7 @@ popular:keyword:weekly:{yyyyWW}
 ## 구현 규칙
 
 - v1은 캐시 미적용 검색 API입니다.
-- v2는 Local Memory Cache 적용 검색 API입니다.
+- v2는 Redis 원격 캐시(`@Cacheable`, `RedisCacheManager`) 적용 검색 API입니다.
 - 같은 조건의 검색 요청은 같은 캐시 키를 사용합니다.
 - 상품 등록/수정/삭제 시 검색 캐시를 무효화합니다.
 - 성능 비교는 응답 시간, TPS, DB query count를 사용합니다.

@@ -13,21 +13,21 @@ API를 만들기 전에 팀이 헷갈리지 않도록 미리 정한 규칙입니
 
 ## 2. 응답 규칙
 
-성공 응답은 공통 응답 포맷을 사용합니다.
+성공/실패 응답 모두 공통 `ApiResponse` 레코드(`status`, `message`, `data`)로 감쌉니다(INV-C2와 일치).
 
 ```json
 {
-  "code": "SUCCESS",
+  "status": "SUCCESS",
   "message": "요청 성공",
   "data": {}
 }
 ```
 
-실패 응답은 ErrorCode 기반으로 처리합니다.
+실패 응답도 같은 포맷을 사용하며, `status`는 `"ERROR"` 고정값입니다. 도메인별 에러 코드 문자열(`"PRODUCT_001"` 등)은 `data`에 담기지 않고, 실패 사유는 `message`에 사람이 읽을 수 있는 문장으로 담깁니다. 에러 분류는 `global/exception/ErrorCode.java`의 전역 enum과 HTTP 상태 코드로 구분합니다.
 
 ```json
 {
-  "code": "PRODUCT_001",
+  "status": "ERROR",
   "message": "상품이 존재하지 않습니다.",
   "data": null
 }

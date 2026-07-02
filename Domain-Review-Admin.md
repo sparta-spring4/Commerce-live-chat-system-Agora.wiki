@@ -18,7 +18,7 @@
 - 평가 요청 메시지 발송
 - 사용자 신고
 - 상품 신고
-- 관리자 상품 숨김
+- 관리자 상품 숨김 승인 요청/승인·반려
 - 관리자 결제/환불/정산 조회
 - 관리자 결제 재검증
 - 관리자 권한 변경
@@ -44,7 +44,12 @@ SA 문서에는 사용자가 평가하지 않으면 기본 60점을 자동 반�
 - `GET /api/admin/users`
 - `PATCH /api/admin/users/{userId}/status`
 - `GET /api/admin/products`
-- `PATCH /api/admin/products/{productId}/hide`
+- `POST /api/admin/products/{productId}/hide-requests`
+- `GET /api/admin/approval-requests`
+- `GET /api/admin/approval-requests/{requestId}`
+- `POST /api/admin/approval-requests/{requestId}/approve`
+- `POST /api/admin/approval-requests/{requestId}/reject`
+- `GET /api/admin/my-approval-requests`
 - `GET /api/admin/payments`
 - `POST /api/admin/payments/{paymentId}/verify`
 - `GET /api/admin/refunds`
@@ -68,6 +73,8 @@ SA 문서에는 사용자가 평가하지 않으면 기본 60점을 자동 반�
 - `SETTLEMENT_ADMIN`은 결제 상태를 직접 `PAID`로 바꾸지 않고 PG 재검증으로 상태를 동기화합니다.
 - 관리자 로그인 후 역할에 따라 다른 관리자 화면을 보여줍니다.
 - 상품 숨김은 삭제와 구분합니다.
+- 상품 숨김은 단일 API로 즉시 처리되지 않고, 2단계 승인 절차를 거칩니다: `PRODUCT_ADMIN`/`ROOT_ADMIN`이 숨김 승인 요청을 생성하면(`POST /api/admin/products/{productId}/hide-requests`), `ROOT_ADMIN`만 해당 요청을 승인/반려할 수 있습니다(`POST /api/admin/approval-requests/{requestId}/approve|reject`). 승인 시점에 실제 상품 숨김 처리가 실행됩니다.
+- 이미 숨김 처리된 상품이나 이미 대기 중인 숨김 요청이 있는 상품에는 중복 요청을 생성할 수 없습니다.
 - 결제 후 판매자 일방 취소는 관리자 검토 대상입니다.
 
 ## 예외 상황

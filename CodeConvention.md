@@ -38,8 +38,7 @@ domain/
 | Entity | `Xxx` |
 | Request DTO | `XxxRequest` |
 | Response DTO | `XxxResponse` |
-| ErrorCode | `XxxErrorCode` |
-| Exception | `XxxException` |
+| Exception | `BusinessException`(공통) |
 
 ## Controller
 
@@ -65,9 +64,9 @@ domain/
 
 ## 예외
 
-- 공통 예외는 `global.exception` 패키지에서 관리합니다.
-- 도메인 예외는 각 도메인의 `exception` 패키지에서 관리합니다.
-- ErrorCode는 `{DOMAIN}_{3자리 숫자}` 형식을 권장합니다.
+- 예외는 `BusinessException` + `ErrorCode`로 던집니다.
+- `ErrorCode`는 도메인별 클래스로 나누지 않고 `global/exception/ErrorCode.java` 전역 enum 하나로 관리합니다(값과 HTTP 상태, 기본 메시지를 함께 가짐).
+- 도메인 패키지에는 별도 `XxxErrorCode`를 만들지 않습니다. 도메인 고유 예외가 필요하면 `BusinessException`을 상속한 `XxxException`을 각 도메인의 `exception` 패키지에 둡니다.
 
 ## 테스트
 
